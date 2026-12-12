@@ -1,0 +1,22 @@
+{
+  "name": "nyiregy-video",
+  "private": true,
+  "description": "LinkedIn video of the coordinated headway results, rendered with Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Coordination ../outputs/linkedin/coordination_video.mp4 --codec h264 --crf 16 --pixel-format yuv420p --color-space bt709",
+    "still": "remotion still src/index.ts Coordination"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

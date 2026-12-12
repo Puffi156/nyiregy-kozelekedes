@@ -3,7 +3,7 @@
 Médiafájlok (a `scripts/make_linkedin_media.py` készíti, nincsenek verziókezelve):
 
 - kép: `outputs/linkedin/coordination_post.png` (1080 × 1350)
-- videó: `outputs/linkedin/coordination_video.mp4` (1080 × 1350, 26 mp, hang nélkül)
+- videó: `outputs/linkedin/coordination_video.mp4` (1080 × 1350, 30 mp, hang nélkül; a `video/` Remotion-projekt készíti)
 
 A `[link]` helyére a GitHub Pages címe kerül, ha az oldal kint van
 (várhatóan `https://puffi156.github.io/nyiregy-kozelekedes/`).
@@ -43,4 +43,4 @@ Mi történik, ha Nyíregyháza buszvonalainak menetrendjét legfeljebb 5 percce
 
 Kép: sötét háttéren Nyíregyháza buszhálózatának térképe. A közös szakaszok zöldek, ahol a vonalak eltolásával csökken a várakozás, és pirosak, ahol nő. Alatta idővonal a Bujtos utca és a Megyei Bíróság közötti szakaszról 9 és 12 óra között: ma 9,8, eltolva 7,8 perc az átlagos várakozás. Alul három szám: 11,7% kevesebb többletvárakozás, 0 új busz, 14 688 km naponta változatlanul.
 
-Videó: ugyanez lépésenként animálva, hang nélkül. A hálózat kirajzolódik, a közös szakaszok zölden kiemelkednek, a példaszakasz buszai a helyükre csúsznak, és a várakozás átlaga 9,8 percről 7,8 percre csökken.
+Videó: hang nélküli animáció sötét háttéren. Kirajzolódik Nyíregyháza buszhálózata, a 170 közös szakasz zölden felvillan, a kamera ráközelít a Bujtos utca és a Megyei Bíróság közötti szakaszra. Az idővonalon a buszok a helyükre csúsznak, és az átlagos várakozás 9,8 percről 7,8 percre csökken. Utána a térkép zöldre és pirosra színeződik aszerint, hol csökken és hol nő a várakozás. A végén három szám: 11,7% kevesebb többletvárakozás, 0 új busz, 14 688 km naponta változatlanul.

@@ -28,3 +28,7 @@ outputs/**/*.mp4
 
 # LinkedIn media renders (the still is copied to site/assets/preview.png)
 outputs/linkedin/
+
+# Remotion video project
+video/node_modules/
+video/out/

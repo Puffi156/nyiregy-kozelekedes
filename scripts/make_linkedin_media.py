@@ -1,11 +1,13 @@
 """Render the LinkedIn image and video for the coordinated headway results (Optifind style).
 
 Usage (from the repo root, after scripts/export_web.py):
-    uv run python scripts/make_linkedin_media.py [--no-video] [--fps 30] [--preview-frames PREFIX]
+    uv run python scripts/make_linkedin_media.py [--video] [--fps 30] [--preview-frames PREFIX]
 
 Reads site/data.js (the same data as the website) and writes:
     outputs/linkedin/coordination_post.png   1080 x 1350 still image
-    outputs/linkedin/coordination_video.mp4  1080 x 1350, about 25 seconds, no sound
+    outputs/linkedin/coordination_video.mp4  only with --video: a simple matplotlib version.
+                                             The published video is rendered with Remotion
+                                             from video/ (see README), which writes the same path.
     site/assets/preview.png                  copy of the still image for the website preview
 
 Design follows optifindlabs.com: deep navy background with a faint grid, green accent, white
@@ -350,7 +352,8 @@ class Media:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-video", action="store_true")
+    ap.add_argument("--video", action="store_true",
+                    help="also render the simple matplotlib video (overwrites the Remotion one)")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--preview-frames", metavar="PREFIX",
                     help="instead of the video, save a few half-size frames for checking")
@@ -364,7 +367,7 @@ def main() -> None:
     print(f"wrote {png.relative_to(ROOT)}")
     if args.preview_frames:
         m.frames_png([2.5, 7.5, 10.0, 15.5, 19.0, 25.0], args.preview_frames)
-    elif not args.no_video:
+    elif args.video:
         mp4 = OUT / "coordination_video.mp4"
         secs = m.video(mp4, args.fps)
         print(f"wrote {mp4.relative_to(ROOT)} ({secs:.1f} s, {mp4.stat().st_size / 1e6:.1f} MB)")

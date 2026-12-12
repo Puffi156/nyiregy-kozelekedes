@@ -20,7 +20,18 @@ uv run python scripts/describe_network.py     # 1. fázis: vonalak, megállók, 
 uv run python scripts/build_maps.py           # 1. fázis térképei (outputs/maps)
 uv run python scripts/coordinate_headways.py  # 2. fázis: összehangolt követés (kb. 40 perc)
 uv run python scripts/export_web.py           # site/data.js a weboldalhoz
-uv run python scripts/make_linkedin_media.py  # kép és videó (outputs/linkedin)
+uv run python scripts/make_linkedin_media.py  # LinkedIn-kép (outputs/linkedin)
+uv run python scripts/export_video_data.py    # video/src/data.json a videóhoz
+```
+
+A LinkedIn-videót a `video/` mappában lévő Remotion-projekt készíti (Node.js kell hozzá;
+a csomagok és a renderelő böngésző a `video/node_modules` mappába kerülnek):
+
+```
+cd video
+npm install
+npm run render    # outputs/linkedin/coordination_video.mp4
+npm run studio    # élő előnézet a böngészőben
 ```
 
 ## Felépítés
