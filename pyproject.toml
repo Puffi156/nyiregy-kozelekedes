@@ -1,0 +1,33 @@
+[project]
+name = "nyiregy"
+version = "0.1.0"
+description = "Nyíregyháza local bus network: diagnosis and equal-resource optimisation study from public data"
+authors = [
+    { name = "Csonti", email = "56313242+Puffi156@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "folium>=1.0.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
