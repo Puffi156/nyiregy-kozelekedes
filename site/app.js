@@ -4,9 +4,105 @@
 (() => {
   "use strict";
   const D = window.DATA;
-  const WIN = { am_peak: "Reggeli csúcs", midday: "Napközben", pm_peak: "Délutáni csúcs" };
-  const f1 = (x) => new Intl.NumberFormat("hu-HU", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
-  const f0 = (x) => new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 0 }).format(x);
+  // UI language follows <html lang>; Hungarian is the default.
+  const LANG = document.documentElement.lang === "en" ? "en" : "hu";
+  const TEXT = {
+    hu: {
+      locale: "hu-HU",
+      win: { am_peak: "Reggeli csúcs", midday: "Napközben", pm_peak: "Délutáni csúcs" },
+      noShift: "nem mozdul",
+      later: (m) => `${m} perccel később`,
+      earlier: (m) => `${m} perccel korábban`,
+      today: "Ma", shifted: "Eltolással",
+      timelineAria: "Indulások és várakozás idővonalon",
+      mean: (v) => `átlag ${v} perc`,
+      line: (l) => `${l}. vonal`,
+      depTip: (a, b) => `ma ${a}, eltolva ${b}`,
+      unitSub: (w, a, b, n, k, wb, wa, ev, gb, ga) => `${w} ${a} és ${b} között, ${n} indulás ${k} vonallal. ` +
+        `Átlagos várakozás ${wb} helyett ${wa} perc (egyenletes követésnél ${ev}). Leghosszabb szünet ${gb} helyett ${ga} perc.`,
+      tiles: (t) => [
+        "kevesebb többletvárakozás a közös szakaszokon, a három idősávot együtt nézve",
+        "napközben, amikor a menetrend ütemes",
+        `átlagos várakozás a vizsgált szakaszokon; egy-egy szakaszon legfeljebb ${t.maxGain} perccel kevesebb`,
+        `becsült csúcsidei busz; a jármű-km (${t.km}) és a járatszám (${t.trips}) nem változik`,
+      ],
+      min: "perc",
+      gain: ["legalább 2 perccel kevesebb", "1-2 perccel kevesebb", "kicsit kevesebb", "nagyjából változatlan",
+        "kicsit több", "1-2 perccel több", "legalább 2 perccel több"],
+      gainTitle: "Várakozás változása: ",
+      noMap: "A térkép nem töltődött be (internetkapcsolat szükséges hozzá).",
+      timetable: "Menetrend: KTI GTFS (CC0)",
+      osm: "közreműködők",
+      from: (s) => `${s} felől`,
+      winStats: (s, f1) => `<span><b>${s.segment_windows}</b> értékelt közös szakasz</span>` +
+        `<span>átlagos várakozás <b>${f1(s.mean_wait_before_min)}</b> helyett <b>${f1(s.mean_wait_after_min)}</b> perc</span>` +
+        `<span>többletvárakozás <b>${f1(s.excess_removed_pct)}%</b>-kal kevesebb</span>` +
+        `<span><b>${s.improved_1min_plus}</b> szakaszon legalább 1 perccel jobb, <b>${s.worse_1min_plus}</b> szakaszon legalább 1 perccel rosszabb</span>`,
+      segTip: (from, wb, wa) => `${from} felől: ${wb} helyett ${wa} perc`,
+      offsetsAria: "Eltolás vonalanként",
+      leaves: ["később indul", "korábban indul"],
+      tripsDay: (n) => `${n} járat naponta`,
+      notMore: "✓ nem több",
+      res: ["Járatok naponta", "Jármű-km naponta", "Jármű-óra naponta (menetidő)", "Busz, alsó korlát", "Busz, járatláncolással"],
+      resTitle: "Ma és eltolással",
+      resSub: "5 perces fordulóidő, 300 m-es végállomás-sugár",
+      fleetCaption: "Buszszám-becslés minden paraméterkombinációra (előtte → utána)",
+      fleetHead: ["Fordulóidő", "Sugár", "Alsó korlát", "Láncolással"],
+      more: "több",
+      sensLead: "A többletvárakozás csökkenése a három idősávot együtt nézve. Világoszöld: buszszám-korláttal, " +
+        "ahogy a javaslat készült. Sötétzöld: korlát nélkül, csak összehasonlításként.",
+      pm: (m) => `±${m} perc`,
+    },
+    en: {
+      locale: "en-GB",
+      win: { am_peak: "Morning peak", midday: "Midday", pm_peak: "Afternoon peak" },
+      noShift: "no change",
+      later: (m) => `${m} min later`,
+      earlier: (m) => `${m} min earlier`,
+      today: "Today", shifted: "Shifted",
+      timelineAria: "Departures and waiting on a timeline",
+      mean: (v) => `mean ${v} min`,
+      line: (l) => `Line ${l}`,
+      depTip: (a, b) => `today ${a}, shifted ${b}`,
+      unitSub: (w, a, b, n, k, wb, wa, ev, gb, ga) => `${w}, ${a} to ${b}: ${n} departures on ${k} lines. ` +
+        `Mean wait ${wa} min instead of ${wb} (${ev} with perfectly even intervals). Longest gap ${ga} min instead of ${gb}.`,
+      tiles: (t) => [
+        "less excess waiting on shared corridors, all three time windows together",
+        "at midday, when the timetable runs at regular intervals",
+        `mean wait on the corridors studied; up to ${t.maxGain} min less on a single corridor`,
+        `estimated peak buses; vehicle-km (${t.km}) and trips (${t.trips}) stay the same`,
+      ],
+      min: "min",
+      gain: ["at least 2 min less", "1 to 2 min less", "slightly less", "about the same",
+        "slightly more", "1 to 2 min more", "at least 2 min more"],
+      gainTitle: "Change in waiting: ",
+      noMap: "The map did not load (it needs an internet connection).",
+      timetable: "Timetable: KTI GTFS (CC0)",
+      osm: "contributors",
+      from: (s) => `from ${s}`,
+      winStats: (s, f1) => `<span><b>${s.segment_windows}</b> shared corridors evaluated</span>` +
+        `<span>mean wait <b>${f1(s.mean_wait_after_min)}</b> min instead of <b>${f1(s.mean_wait_before_min)}</b></span>` +
+        `<span><b>${f1(s.excess_removed_pct)}%</b> less excess waiting</span>` +
+        `<span><b>${s.improved_1min_plus}</b> corridors at least 1 min better, <b>${s.worse_1min_plus}</b> at least 1 min worse</span>`,
+      segTip: (from, wb, wa) => `from ${from}: ${wa} min instead of ${wb}`,
+      offsetsAria: "Shift by line",
+      leaves: ["leaves later", "leaves earlier"],
+      tripsDay: (n) => `${n} trips a day`,
+      notMore: "✓ no more",
+      res: ["Trips a day", "Vehicle-km a day", "Vehicle-hours a day (running time)", "Buses, lower bound", "Buses, trip chaining"],
+      resTitle: "Today and shifted",
+      resSub: "5 min layover, 300 m terminus radius",
+      fleetCaption: "Bus count estimate for every parameter combination (before → after)",
+      fleetHead: ["Layover", "Radius", "Lower bound", "Chaining"],
+      more: "more",
+      sensLead: "Reduction in excess waiting, all three time windows together. Light green: with the bus count limit, " +
+        "as the proposal was made. Dark green: without the limit, for comparison only.",
+      pm: (m) => `±${m} min`,
+    },
+  }[LANG];
+  const WIN = TEXT.win;
+  const f1 = (x) => new Intl.NumberFormat(TEXT.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
+  const f0 = (x) => new Intl.NumberFormat(TEXT.locale, { maximumFractionDigits: 0 }).format(x);
   const hhmm = (m) => {
     const r = Math.round(m);
     return `${String(Math.floor(r / 60)).padStart(2, "0")}:${String(r % 60).padStart(2, "0")}`;
@@ -27,8 +123,8 @@
   const hideTip = () => { tip.hidden = true; };
 
   function shiftText(m) {
-    if (m === 0) return "nem mozdul";
-    return m > 0 ? `${m} perccel később` : `${-m} perccel korábban`;
+    if (m === 0) return TEXT.noShift;
+    return m > 0 ? TEXT.later(m) : TEXT.earlier(-m);
   }
 
   /* ---------- waiting-time maths (same as coordination.mean_wait_s) ---------- */
@@ -85,12 +181,12 @@
       const before = unit.deps.map(([t]) => t);
       const after = unit.deps.map(([t, li]) => t + D.offset_by_line[li] * progress);
       const rows = [
-        { label: "Ma", deps: before, cls: "saw-before", y: rowH - 6 },
-        { label: "Eltolással", deps: after, cls: "saw-after", y: rowH * 2 - 6 },
+        { label: TEXT.today, deps: before, cls: "saw-before", y: rowH - 6 },
+        { label: TEXT.shifted, deps: after, cls: "saw-after", y: rowH * 2 - 6 },
       ];
       const maxH = Math.max(...rows.flatMap((r) => sawPoints(r.deps, w0, w1).map((p) => p[1])), 10);
       const ys = (rowH - 34) / maxH;
-      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Indulások és várakozás idővonalon">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${TEXT.timelineAria}">`;
       const step = w1 - w0 > 150 ? 30 : 15;
       for (let t = w0; t <= w1 + 0.01; t += step) {
         svg += `<line class="tick" x1="${x(t)}" x2="${x(t)}" y1="8" y2="${H - 22}"/>`;
@@ -104,7 +200,7 @@
         const my = r.y - mw * ys;
         svg += `<line class="mean" x1="${L}" x2="${W - R}" y1="${my}" y2="${my}"/>`;
         svg += `<text class="row-label" x="0" y="${r.y - 26}">${r.label}</text>`;
-        svg += `<text class="mean-label" x="0" y="${r.y - 8}">átlag ${f1(mw)} perc</text>`;
+        svg += `<text class="mean-label" x="0" y="${r.y - 8}">${TEXT.mean(f1(mw))}</text>`;
         r.deps.forEach((t, i) => {
           if (t < w0 || t > w1) return;
           const li = unit.deps[i][1];
@@ -119,7 +215,7 @@
           const i = +c.dataset.i;
           const [t, li] = unit.deps[i];
           const off = D.offset_by_line[li];
-          showTip(e, `<b>${esc(D.lines[li])}. vonal</b><br>ma ${hhmm(t)}, eltolva ${hhmm(t + off)}<br>${shiftText(off)}`);
+          showTip(e, `<b>${TEXT.line(esc(D.lines[li]))}</b><br>${TEXT.depTip(hhmm(t), hhmm(t + off))}<br>${shiftText(off)}`);
         });
         c.addEventListener("mouseleave", hideTip);
       });
@@ -158,25 +254,22 @@
   function unitTitle(u) { return `${esc(u.from)} → ${esc(u.to)}`; }
   function unitSub(u) {
     const [w0, w1] = D.meta.windows[u.w];
-    return `${WIN[u.w]} ${hhmm(w0)} és ${hhmm(w1)} között, ${u.n} indulás ${u.lines.length} vonallal. ` +
-      `Átlagos várakozás ${f1(u.wb)} helyett ${f1(u.wa)} perc (egyenletes követésnél ${f1(u.even)}). ` +
-      `Leghosszabb szünet ${f0(u.gb)} helyett ${f0(u.ga)} perc.`;
+    return TEXT.unitSub(WIN[u.w], hhmm(w0), hhmm(w1), u.n, u.lines.length, f1(u.wb), f1(u.wa), f1(u.even), f0(u.gb), f0(u.ga));
   }
 
   /* ---------- text slots and tiles ---------- */
-  const dateText = new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric" })
+  const dateText = new Intl.DateTimeFormat(TEXT.locale, { year: "numeric", month: "long", day: "numeric" })
     .format(new Date(`${D.meta.date}T12:00:00`));
   const slots = { maxShift: ALL.max_shift_min, date: dateText, trips: f0(D.meta.trips_day), lines: D.meta.line_numbers };
   document.querySelectorAll("[data-k]").forEach((el) => { el.textContent = slots[el.dataset.k]; });
 
   const maxGain = Math.max(...D.units.map((u) => u.gain));
+  const tileText = TEXT.tiles({ maxGain: f1(maxGain), km: f0(ALL.vehicle_km_after), trips: f0(ALL.trips_after) });
   const tiles = [
-    [`${f1(ALL.excess_removed_pct)}%`, "kevesebb többletvárakozás a közös szakaszokon, a három idősávot együtt nézve"],
-    [`${f1(byWin.midday.excess_removed_pct)}%`, "napközben, amikor a menetrend ütemes"],
-    [`${f1(ALL.mean_wait_before_min)} <small>→</small> ${f1(ALL.mean_wait_after_min)} <small>perc</small>`,
-      `átlagos várakozás a vizsgált szakaszokon; egy-egy szakaszon legfeljebb ${f1(maxGain)} perccel kevesebb`],
-    [`${ALL.chained_peak_vehicles_before} <small>→</small> ${ALL.chained_peak_vehicles_after}`,
-      `becsült csúcsidei busz; a jármű-km (${f0(ALL.vehicle_km_after)}) és a járatszám (${f0(ALL.trips_after)}) nem változik`],
+    [`${f1(ALL.excess_removed_pct)}%`, tileText[0]],
+    [`${f1(byWin.midday.excess_removed_pct)}%`, tileText[1]],
+    [`${f1(ALL.mean_wait_before_min)} <small>→</small> ${f1(ALL.mean_wait_after_min)} <small>${TEXT.min}</small>`, tileText[2]],
+    [`${ALL.chained_peak_vehicles_before} <small>→</small> ${ALL.chained_peak_vehicles_after}`, tileText[3]],
   ];
   document.getElementById("tiles").innerHTML = tiles
     .map(([v, k]) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
@@ -195,31 +288,26 @@
 
   /* ---------- map ---------- */
   const COLOURS = [
-    [2, "#3dd6a3", "legalább 2 perccel kevesebb"],
-    [1, "#25b386", "1-2 perccel kevesebb"],
-    [0.25, "#17785b", "kicsit kevesebb"],
-    [-0.25, "#6b7a90", "nagyjából változatlan"],
-    [-1, "#8e4d45", "kicsit több"],
-    [-2, "#c8604e", "1-2 perccel több"],
-    [-Infinity, "#ef7a64", "legalább 2 perccel több"],
-  ];
+    [2, "#3dd6a3"], [1, "#25b386"], [0.25, "#17785b"], [-0.25, "#6b7a90"],
+    [-1, "#8e4d45"], [-2, "#c8604e"], [-Infinity, "#ef7a64"],
+  ].map((c, i) => [...c, TEXT.gain[i]]);
   const gainColour = (g) => COLOURS.find(([t]) => g >= t)[1];
-  document.getElementById("map-legend").innerHTML = "Várakozás változása: " + COLOURS
+  document.getElementById("map-legend").innerHTML = TEXT.gainTitle + COLOURS
     .map(([, c, label]) => `<span><span class="sw" style="background:${c}"></span> ${label}</span>`).join("");
 
   if (!window.L) {
-    document.getElementById("map").innerHTML = '<p class="note" style="padding:20px">A térkép nem töltődött be (internetkapcsolat szükséges hozzá).</p>';
+    document.getElementById("map").innerHTML = `<p class="note" style="padding:20px">${TEXT.noMap}</p>`;
   }
   const map = window.L ? L.map("map", { scrollWheelZoom: false, zoomControl: true }) : null;
   if (map) {
   // data-tiles="off" on #map draws the network on a plain background (used where the page's
   // security policy allows no third-party images, for example on optifindlabs.com).
   if (document.getElementById("map").dataset.tiles === "off") {
-    map.attributionControl.setPrefix(false).addAttribution("Menetrend: KTI GTFS (CC0)");
+    map.attributionControl.setPrefix(false).addAttribution(TEXT.timetable);
   } else {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők (ODbL) | Menetrend: KTI GTFS (CC0)',
+      attribution: `&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ${TEXT.osm} (ODbL) | ${TEXT.timetable}`,
     }).addTo(map);
   }
   const tmax = Math.max(...D.network.map((n) => n.t));
@@ -245,7 +333,7 @@
     panel.set(u, 1);
     const dirs = unitsOf(u.f, u.w);
     document.getElementById("panel-dirs").innerHTML = dirs.length > 1 ? dirs.map(([d, j]) =>
-      `<button type="button" data-u="${j}" class="${j === i ? "active" : ""}">${esc(d.from)} felől</button>`).join("") : "";
+      `<button type="button" data-u="${j}" class="${j === i ? "active" : ""}">${TEXT.from(esc(d.from))}</button>`).join("") : "";
     document.querySelectorAll("#panel-dirs button").forEach((b) => b.addEventListener("click", () => selectUnit(+b.dataset.u)));
     if (highlight) highlight.remove();
     highlight = L.polyline(D.features[u.f], { color: "#ffffff", weight: 14, opacity: 0.35, interactive: false }).addTo(map);
@@ -256,10 +344,7 @@
     if (shared) shared.remove();
     const s = byWin[win];
     document.getElementById("window-stats").innerHTML =
-      `<span><b>${s.segment_windows}</b> értékelt közös szakasz</span>` +
-      `<span>átlagos várakozás <b>${f1(s.mean_wait_before_min)}</b> helyett <b>${f1(s.mean_wait_after_min)}</b> perc</span>` +
-      `<span>többletvárakozás <b>${f1(s.excess_removed_pct)}%</b>-kal kevesebb</span>` +
-      `<span><b>${s.improved_1min_plus}</b> szakaszon legalább 1 perccel jobb, <b>${s.worse_1min_plus}</b> szakaszon legalább 1 perccel rosszabb</span>`;
+      TEXT.winStats(s, f1);
     const layers = [];
     D.features.forEach((coords, f) => {
       const us = unitsOf(f, win);
@@ -267,7 +352,7 @@
       const g = us.reduce((a, [u]) => a + u.gain, 0) / us.length;
       const line = L.polyline(coords, { color: gainColour(g), weight: 6, opacity: 0.95, lineCap: "round" });
       line.bindTooltip(`${esc(us[0][0].from)} ↔ ${esc(us[0][0].to)}<br>` + us.map(([u]) =>
-        `${esc(u.from)} felől: ${f1(u.wb)} helyett ${f1(u.wa)} perc`).join("<br>"), { sticky: true });
+        TEXT.segTip(esc(u.from), f1(u.wb), f1(u.wa))).join("<br>"), { sticky: true });
       line.on("click", () => { selectedFeature = f; selectUnit(us[0][1]); });
       layers.push([Math.abs(g), line]);
     });
@@ -294,13 +379,13 @@
     const rows = D.offsets;
     const W = 920, H = 250, L0 = 128, R0 = 10, top = 20, mid = 110, unit = 16;
     const bw = (W - L0 - R0) / rows.length;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Eltolás vonalanként">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${TEXT.offsetsAria}">`;
     [-5, 0, 5].forEach((v) => {
       svg += `<line class="tick" style="stroke:var(--grid)" x1="${L0}" x2="${W - R0}" y1="${mid - v * unit}" y2="${mid - v * unit}"/>`;
     });
-    svg += `<text x="0" y="${mid - 5 * unit + 4}">5 perccel később</text>`;
+    svg += `<text x="0" y="${mid - 5 * unit + 4}">${TEXT.later(5)}</text>`;
     svg += `<text x="0" y="${mid + 4}">0</text>`;
-    svg += `<text x="0" y="${mid + 5 * unit + 4}">5 perccel korábban</text>`;
+    svg += `<text x="0" y="${mid + 5 * unit + 4}">${TEXT.earlier(5)}</text>`;
     rows.forEach((r, i) => {
       const cx = L0 + bw * i + bw / 2;
       const v = r.offset_min;
@@ -314,35 +399,35 @@
     });
     svg += "</svg>";
     const el = document.getElementById("offsets");
-    el.innerHTML = svg + `<div class="legend"><span class="chip"><span class="dot" style="background:var(--green)"></span>később indul</span>` +
-      `<span class="chip"><span class="dot" style="background:var(--ink-3)"></span>korábban indul</span></div>`;
+    el.innerHTML = svg + `<div class="legend"><span class="chip"><span class="dot" style="background:var(--green)"></span>${TEXT.leaves[0]}</span>` +
+      `<span class="chip"><span class="dot" style="background:var(--ink-3)"></span>${TEXT.leaves[1]}</span></div>`;
     el.querySelectorAll("rect[data-i]").forEach((b) => {
       b.addEventListener("mousemove", (e) => {
         const r = rows[+b.dataset.i];
-        showTip(e, `<b>${esc(r.line)}. vonal</b><br>${shiftText(r.offset_min)}<br>${r.trips_day} járat naponta`);
+        showTip(e, `<b>${TEXT.line(esc(r.line))}</b><br>${shiftText(r.offset_min)}<br>${TEXT.tripsDay(r.trips_day)}`);
       });
       b.addEventListener("mouseleave", hideTip);
     });
   })();
 
   /* ---------- resources ---------- */
-  const ok = '<span class="ok">✓ nem több</span>';
+  const ok = `<span class="ok">${TEXT.notMore}</span>`;
   const resRows = [
-    ["Járatok naponta", f0(ALL.trips_before), f0(ALL.trips_after)],
-    ["Jármű-km naponta", f1(ALL.vehicle_km_before), f1(ALL.vehicle_km_after)],
-    ["Jármű-óra naponta (menetidő)", f1(ALL.vehicle_hours_before), f1(ALL.vehicle_hours_after)],
-    ["Busz, alsó korlát", ALL.lower_bound_vehicles_before, ALL.lower_bound_vehicles_after],
-    ["Busz, járatláncolással", ALL.chained_peak_vehicles_before, ALL.chained_peak_vehicles_after],
+    [TEXT.res[0], f0(ALL.trips_before), f0(ALL.trips_after)],
+    [TEXT.res[1], f1(ALL.vehicle_km_before), f1(ALL.vehicle_km_after)],
+    [TEXT.res[2], f1(ALL.vehicle_hours_before), f1(ALL.vehicle_hours_after)],
+    [TEXT.res[3], ALL.lower_bound_vehicles_before, ALL.lower_bound_vehicles_after],
+    [TEXT.res[4], ALL.chained_peak_vehicles_before, ALL.chained_peak_vehicles_after],
   ];
   document.getElementById("resources").innerHTML =
-    `<div class="viz-title">Ma és eltolással</div><div class="viz-sub">5 perces fordulóidő, 300 m-es végállomás-sugár</div>` +
+    `<div class="viz-title">${TEXT.resTitle}</div><div class="viz-sub">${TEXT.resSub}</div>` +
     resRows.map(([k, b, a]) => `<div class="res-row"><span class="k">${k}</span><span class="v">${b} → ${a}</span>${ok}</div>`).join("");
   document.getElementById("fleet").innerHTML =
-    `<table><caption>Buszszám-becslés minden paraméterkombinációra (előtte → utána)</caption>` +
-    `<thead><tr><th>Fordulóidő</th><th>Sugár</th><th>Alsó korlát</th><th>Láncolással</th><th></th></tr></thead><tbody>` +
-    D.fleet.map((r) => `<tr><td>${f0(r.min_layover_min)} perc</td><td>${f0(r.link_radius_m)} m</td>` +
+    `<table><caption>${TEXT.fleetCaption}</caption>` +
+    `<thead><tr>${TEXT.fleetHead.map((h) => `<th>${h}</th>`).join("")}<th></th></tr></thead><tbody>` +
+    D.fleet.map((r) => `<tr><td>${f0(r.min_layover_min)} ${TEXT.min}</td><td>${f0(r.link_radius_m)} m</td>` +
       `<td>${r.lower_bound_before} → ${r.lower_bound_after}</td><td>${r.chained_peak_before} → ${r.chained_peak_after}</td>` +
-      `<td>${r.excess_vehicles === 0 ? "✓" : "több"}</td></tr>`).join("") + "</tbody></table>";
+      `<td>${r.excess_vehicles === 0 ? "✓" : TEXT.more}</td></tr>`).join("") + "</tbody></table>";
 
   /* ---------- sensitivity ---------- */
   (() => {
@@ -350,9 +435,8 @@
     const vmax = Math.max(...rows.flatMap((r) => [r.all_excess_removed_pct, r.all_excess_removed_pct_without_fleet_limit])) * 1.1;
     const bar = (v, cls) => `<div class="bar ${cls}" style="width:${(100 * v) / vmax}%"></div>`;
     document.getElementById("sensitivity").innerHTML =
-      `<p class="section-lead">A többletvárakozás csökkenése a három idősávot együtt nézve. Világoszöld: buszszám-korláttal, ` +
-      `ahogy a javaslat készült. Sötétzöld: korlát nélkül, csak összehasonlításként.</p><div class="sens">` +
-      rows.map((r) => `<div class="lab">±${r.max_shift_min} perc</div><div>${bar(r.all_excess_removed_pct, "")}` +
+      `<p class="section-lead">${TEXT.sensLead}</p><div class="sens">` +
+      rows.map((r) => `<div class="lab">${TEXT.pm(r.max_shift_min)}</div><div>${bar(r.all_excess_removed_pct, "")}` +
         `<div style="height:4px"></div>${bar(r.all_excess_removed_pct_without_fleet_limit, "light")}</div>` +
         `<div><b>${f1(r.all_excess_removed_pct)}%</b><br><span class="lab">${f1(r.all_excess_removed_pct_without_fleet_limit)}%</span></div>`).join("") +
       "</div>";
