@@ -22,3 +22,6 @@ outputs/**/*.parquet
 .env
 .DS_Store
 Thumbs.db
+
+# Video renders
+outputs/**/*.mp4

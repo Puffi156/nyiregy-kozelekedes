@@ -5,7 +5,23 @@ Nyilvános adatokon alapuló elemzés a nyíregyházi helyi buszhálózatról: h
 
 Készíti: Csontos Dávid, [Optifind](https://optifindlabs.com).
 
-Állapot: előkészítés. Eredmények még nincsenek.
+Állapot: 1. fázis (diagnózis) első része és a 2. fázis első lépése (összehangolt követés) kész.
+
+**Interaktív oldal:** a `site/` mappa statikus weboldal (térkép, idővonal, eredmények). GitHub Pages-en a
+`.github/workflows/pages.yml` teszi ki; helyben: `uv run python -m http.server 8765 --directory site`.
+
+## Futtatás
+
+```
+uv sync
+uv run python scripts/filter_gtfs.py          # Nyíregyháza kiszűrése az országos GTFS-ből
+uv run python scripts/validate_subset.py      # darabszámok ellenőrzése
+uv run python scripts/describe_network.py     # 1. fázis: vonalak, megállók, erőforrás
+uv run python scripts/build_maps.py           # 1. fázis térképei (outputs/maps)
+uv run python scripts/coordinate_headways.py  # 2. fázis: összehangolt követés (kb. 40 perc)
+uv run python scripts/export_web.py           # site/data.js a weboldalhoz
+uv run python scripts/make_linkedin_media.py  # kép és videó (outputs/linkedin)
+```
 
 ## Felépítés
 
@@ -17,6 +33,7 @@ src/nyiregy/     újrahasznosítható kód
 scripts/         futtatható lépések (pl. download_data.py)
 notebooks/       feltáró elemzés
 outputs/         térképek és ábrák
+site/            statikus weboldal (GitHub Pages)
 docs/            források, módszertan
 ```
 

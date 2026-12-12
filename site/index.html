@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ugyanannyi busz, egyenletesebb követés | Nyíregyháza</title>
+<meta name="description" content="Mennyivel kevesebbet kellene várni Nyíregyháza közös buszszakaszain, ha a vonalak menetrendjét néhány perccel eltolnánk, új busz nélkül? Nyilvános menetrendi adatokból számolva.">
+<meta property="og:title" content="Ugyanannyi busz, egyenletesebb követés">
+<meta property="og:description" content="Nyíregyháza helyi buszhálózata: összehangolt követés a közös szakaszokon, azonos erőforrással.">
+<meta property="og:image" content="assets/preview.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Nyíregyháza buszhálózat <span class="muted">elemzés nyilvános adatokból</span></span>
+  <a class="brand-link" href="https://optifindlabs.com">Optifind</a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">2. fázis, első lépés: összehangolt követés</p>
+    <h1>Ugyanannyi busz, egyenletesebb követés</h1>
+    <p class="lead">Ahol több vonal halad ugyanazon az utcán, az utas azzal a busszal megy, amelyik előbb jön.
+      Ha a buszok egymás nyomában érkeznek, utána hosszú szünet marad. Megnéztük, mi történik, ha
+      minden vonal teljes menetrendjét legfeljebb <b data-k="maxShift"></b> perccel előbbre vagy hátrébb
+      toljuk. Egyetlen járat sem jön be vagy esik ki, a menetidők nem változnak.</p>
+
+    <div class="hero-viz card">
+      <div class="viz-head">
+        <div>
+          <div class="viz-title" id="hero-title"></div>
+          <div class="viz-sub" id="hero-sub"></div>
+        </div>
+        <button class="play" id="hero-play" type="button">Lejátszás</button>
+      </div>
+      <div id="hero-timeline" class="timeline"></div>
+      <div id="hero-legend" class="legend"></div>
+      <p class="note">A fűrészfog magassága megmutatja, mennyit vár az, aki abban a percben ér a megállóba.
+        A fogak alatti terület az összes várakozás, a szaggatott vonal az átlag.</p>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section>
+    <h2>Hol javul és hol romlik</h2>
+    <p class="section-lead">Kék: kevesebbet kell várni, piros: többet. Kattints egy szakaszra a részletekért.
+      Csak azokat a közös szakaszokat értékeljük, ahol ma senkinek sem kell 30 percnél tovább várnia.</p>
+    <div class="toolbar" role="group" aria-label="Idősáv">
+      <button type="button" data-w="am_peak">Reggeli csúcs 6-8</button>
+      <button type="button" data-w="midday" class="active">Napközben 9-12</button>
+      <button type="button" data-w="pm_peak">Délutáni csúcs 14-16</button>
+    </div>
+    <div class="window-stats" id="window-stats"></div>
+    <div class="map-layout">
+      <div id="map" class="card"></div>
+      <aside class="card panel" id="panel">
+        <div id="panel-dirs" class="dirs"></div>
+        <div class="viz-title" id="panel-title"></div>
+        <div class="viz-sub" id="panel-sub"></div>
+        <div id="panel-timeline" class="timeline small"></div>
+        <div id="panel-legend" class="legend"></div>
+        <button class="play" id="panel-play" type="button">Eltolás lejátszása</button>
+      </aside>
+    </div>
+    <div class="map-legend" id="map-legend"></div>
+  </section>
+
+  <section>
+    <h2>Melyik vonal mennyit mozdul</h2>
+    <p class="section-lead">A javasolt eltolás vonalanként, percben. A vonal minden változata és mindkét iránya
+      együtt mozdul, egész napra, így a végállomási fordulóidő nem változik.</p>
+    <div class="card"><div id="offsets" class="offsets"></div></div>
+  </section>
+
+  <section>
+    <h2>Ugyanannyi erőforrás, mérve</h2>
+    <p class="section-lead">A menetrendben nincs adat a buszok beosztásáról, ezért a szükséges buszszámot
+      becsüljük: a járatokat láncba fűzzük, minimális fordulóidővel. Egy eltolást csak akkor fogadtunk el, ha a becslés
+      a paraméterek egyik kombinációjánál sem ad több buszt, mint a mai menetrend.</p>
+    <div class="grid2">
+      <div class="card" id="resources"></div>
+      <div class="card"><div class="table-wrap" id="fleet"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mennyit számít, mekkora eltolást engedünk</h2>
+    <div class="card"><div id="sensitivity"></div></div>
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>Amit a modell nem lát</h2>
+      <ul class="plain">
+        <li>Egy eltolás a vonal minden mai csatlakozását is mozgatja: vonatcsatlakozást a vasútállomáson,
+          iskolakezdést, gyári műszakot, átszállást más vonalra. Ezeket nem modelleztük, minden javaslatot
+          ezekhez képest ellenőrizni kell.</li>
+        <li>A sofőrök beosztása, a pihenőidők és a garázsmenetek nincsenek az adatban. A buszszám becslés,
+          nem valós forda.</li>
+        <li>Utasforgalmi adat nincs. Minden közös szakasz egyforma súllyal számít, és feltételezzük, hogy az
+          utasok véletlenszerűen érkeznek. Ritkább járatoknál sokan menetrend szerint jönnek, ott a valódi
+          nyereség kisebb.</li>
+        <li>Ez az első, legegyszerűbb lépés. A nagyobb lehetőség a közös ütemben van: ha az egy utcán járó
+          vonalak azonos alapütemre (például 20 vagy 30 percre) kerülnek.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Hogyan számoltunk</h2>
+      <ul class="plain">
+        <li>Adat: a KTI nyilvános GTFS menetrendje, Nyíregyháza helyi hálózata, <span data-k="date"></span>
+          (hétköznap, <span data-k="trips"></span> járat, <span data-k="lines"></span> vonalszám).</li>
+        <li>Mérőszám: annak az utasnak az átlagos várakozása, aki véletlen időpontban ér a megállóba és az
+          első buszra száll, amely a szakaszon továbbmegy.</li>
+        <li>Többletvárakozás: amennyivel ez több annál, amennyi ugyanennyi busz teljesen egyenletes
+          követésénél lenne.</li>
+        <li>Keresés: vonalanként egész perces eltolás, a három idősáv együttes átlagára optimalizálva.</li>
+        <li>Teljes módszertan és kód:
+          <a href="https://github.com/Puffi156/nyiregy-kozelekedes/blob/main/docs/methodology.md">GitHub</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Térkép: © OpenStreetMap közreműködők (ODbL). Menetrend: KTI nyilvános GTFS (CC0). Saját számítás.
+    Nem a város vagy a szolgáltató megbízásából készült.</p>
+</footer>
+
+<div id="tip" class="tip" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
