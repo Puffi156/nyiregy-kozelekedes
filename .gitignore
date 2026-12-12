@@ -1,0 +1,24 @@
+# Raw and intermediate data: large, re-downloadable (see scripts/download_data.py)
+data/raw/*
+!data/raw/README.md
+data/interim/*
+!data/interim/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Large generated outputs (commit small, final ones explicitly with git add -f)
+outputs/**/*.html
+outputs/**/*.gpkg
+outputs/**/*.parquet
+
+# Local tooling
+.claude/
+.env
+.DS_Store
+Thumbs.db
