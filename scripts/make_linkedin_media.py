@@ -1,14 +1,16 @@
-"""Render the LinkedIn image and video for the coordinated headway results.
+"""Render the LinkedIn image and video for the coordinated headway results (Optifind style).
 
 Usage (from the repo root, after scripts/export_web.py):
-    uv run python scripts/make_linkedin_media.py [--no-video] [--fps 30]
+    uv run python scripts/make_linkedin_media.py [--no-video] [--fps 30] [--preview-frames PREFIX]
 
 Reads site/data.js (the same data as the website) and writes:
     outputs/linkedin/coordination_post.png   1080 x 1350 still image
-    outputs/linkedin/coordination_video.mp4  1080 x 1350, about 26 seconds, no sound
+    outputs/linkedin/coordination_video.mp4  1080 x 1350, about 25 seconds, no sound
     site/assets/preview.png                  copy of the still image for the website preview
 
-The map is drawn from the GTFS shapes only (no web map tiles). The mean wait shown during the
+Design follows optifindlabs.com: deep navy background with a faint grid, green accent, white
+display type, small monospace labels. Text is kept to a minimum; the explanation goes in the
+post. The map is drawn from the GTFS shapes only (no web map tiles). The mean wait shown in the
 animation is recomputed with nyiregy.coordination.mean_wait_s, the function used in the analysis.
 """
 
@@ -27,7 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.animation import FFMpegWriter  # noqa: E402
 from matplotlib.collections import LineCollection  # noqa: E402
-from matplotlib.patches import FancyBboxPatch  # noqa: E402
+from matplotlib.patches import Arc, Circle  # noqa: E402
 
 from nyiregy.coordination import mean_wait_s  # noqa: E402
 from nyiregy.network import TimeWindow  # noqa: E402
@@ -36,25 +38,25 @@ from nyiregy.paths import OUTPUTS, ROOT  # noqa: E402
 OUT = OUTPUTS / "linkedin"
 W_PX, H_PX, DPI = 1080, 1350, 100
 
-PAGE = "#f9f9f9"
-INK = "#191919"
-INK2 = "#666666"
-GRID = "#e7e7e7"
-ACCENT = "#257de0"
-NET = "#d6d6d6"
-SAW_BEFORE = "#f2c4b0"
-SAW_AFTER = "#b6d5f8"
-SLOTS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
-OTHER = "#9c9c9c"
-GAIN_STEPS = [(2, "#0f4a96"), (1, "#2370cd"), (0.25, "#6aabf1"), (-0.25, "#8f8f8f"),
-              (-1, "#f39a9a"), (-2, "#ec4647"), (-math.inf, "#b42324")]
-WIN_HU = {"am_peak": "reggeli csúcs", "midday": "napközben", "pm_peak": "délutáni csúcs"}
+# optifindlabs.com tokens
+BG = "#0e1a2e"
+NAVY_LINE = "#2c4061"
+WHITE = "#ffffff"
+MUTED = "#b4bfcc"
+SLATE = "#5a6676"
+GREEN = "#3dd6a3"
+GREEN_MID = "#1d9e75"
+WORSE = "#e5735f"
+WORSE_SOFT = "#a8584a"
+DISPLAY = ["Segoe UI", "DejaVu Sans"]
+MONO = ["Cascadia Mono", "Consolas", "DejaVu Sans Mono"]
+GAIN_STEPS = [(1, GREEN), (0.25, GREEN_MID), (-0.25, SLATE), (-1, WORSE_SOFT), (-math.inf, WORSE)]
 
 plt.rcParams.update({
-    "font.family": ["Segoe UI", "DejaVu Sans"],
-    "figure.facecolor": PAGE,
-    "axes.facecolor": PAGE,
-    "savefig.facecolor": PAGE,
+    "font.family": DISPLAY,
+    "figure.facecolor": BG,
+    "axes.facecolor": "none",
+    "savefig.facecolor": BG,
     "animation.ffmpeg_path": imageio_ffmpeg.get_ffmpeg_exe(),
 })
 
@@ -86,12 +88,6 @@ def gain_colour(g: float) -> str:
     return next(c for t, c in GAIN_STEPS if g >= t)
 
 
-def shift_text(o: int) -> str:
-    if o == 0:
-        return "nem mozdul"
-    return f"{o} perccel később" if o > 0 else f"{-o} perccel korábban"
-
-
 class Media:
     def __init__(self, d: dict):
         self.d = d
@@ -102,60 +98,119 @@ class Media:
         self.net = [np.array([[lon * kx, lat] for lat, lon in n["c"]]) for n in d["network"]]
         self.net_w = [n["t"] for n in d["network"]]
         self.feat = [np.array([[lon * kx, lat] for lat, lon in c]) for c in d["features"]]
-        self.gain_mid: dict[int, list[float]] = {}
+        self.gain_mid: dict[int, float] = {}
+        tmp: dict[int, list[float]] = {}
         for u in d["units"]:
             if u["w"] == "midday":
-                self.gain_mid.setdefault(u["f"], []).append(u["gain"])
+                tmp.setdefault(u["f"], []).append(u["gain"])
+        self.gain_mid = {f: float(np.mean(v)) for f, v in tmp.items()}
         pts = np.vstack(self.feat)
         self.bounds = (pts[:, 0].min(), pts[:, 0].max(), pts[:, 1].min(), pts[:, 1].max())
+        a = self.all
+        self.extra_buses = (
+            max(0, a["chained_peak_vehicles_after"] - a["chained_peak_vehicles_before"])
+            + max(0, a["lower_bound_vehicles_after"] - a["lower_bound_vehicles_before"]))
+        w0, w1 = d["meta"]["windows"][self.unit["w"]]
+        self.w0, self.w1 = w0, w1
+        self.win = TimeWindow("w", int(w0 * 60), int(w1 * 60))
 
-    # ---------- building blocks ----------
-    def map_axes(self, fig, rect, shared_progress=1.0, mode="plain", alpha=1.0):
+    # ---------- chrome ----------
+    def background(self, fig):
+        step = 1 / 20
+        for i in range(1, 20):
+            fig.lines.append(plt.Line2D([i * step] * 2, [0, 1], transform=fig.transFigure,
+                                        color=MUTED, alpha=0.06, lw=1))
+        for j in range(1, 25):
+            y = j * step * W_PX / H_PX
+            fig.lines.append(plt.Line2D([0, 1], [y, y], transform=fig.transFigure, color=MUTED,
+                                        alpha=0.06, lw=1))
+
+    def label(self, fig, x, y, text, color=MUTED, size=14, alpha=1.0, ha="left"):
+        fig.text(x, y, text.upper(), fontfamily=MONO, fontsize=size, color=color, alpha=alpha,
+                 ha=ha, va="center")
+
+    def wordmark(self, fig, x, y, size=30, alpha=1.0, ha="right"):
+        t = fig.text(x, y, "optifind", fontsize=size, fontweight="semibold", color=WHITE,
+                     ha=ha, va="center", alpha=alpha)
+        fig.canvas.draw_idle()
+        r = fig.canvas.get_renderer()
+        bb = t.get_window_extent(renderer=r).transformed(fig.transFigure.inverted())
+        # small arc with two dots above the word, after the logo on optifindlabs.com
+        cx, cy = bb.x0 + bb.width * 0.42, bb.y1 + 0.004
+        w = bb.width * 0.16
+        h = w * W_PX / H_PX
+        fig.patches.append(Arc((cx, cy), w, h * 1.3, theta1=20, theta2=160, color=GREEN,
+                               lw=2.2 * size / 30, transform=fig.transFigure, alpha=alpha))
+        for ang in (20, 160):
+            px = cx + w / 2 * math.cos(math.radians(ang))
+            py = cy + h * 1.3 / 2 * math.sin(math.radians(ang))
+            fig.patches.append(Circle((px, py), 0.0045 * size / 30, color=GREEN,
+                                      transform=fig.transFigure, alpha=alpha))
+
+    def source(self, fig, alpha=1.0):
+        self.label(fig, 0.06, 0.035, f"Forrás: KTI GTFS (CC0), hétköznap "
+                   f"{self.d['meta']['date'].replace('-', '.')}", size=11, alpha=alpha)
+
+    # ---------- map ----------
+    def map_axes(self, fig, rect, net_progress=1.0, shared_progress=1.0, mode="plain",
+                 alpha=1.0):
         ax = fig.add_axes(rect)
         ax.set_axis_off()
         tmax = max(self.net_w)
-        ax.add_collection(LineCollection(self.net, colors=NET, alpha=alpha,
-                                         linewidths=[0.6 + 2.2 * t / tmax for t in self.net_w]))
-        n = int(round(len(self.feat) * shared_progress))
-        if n and mode == "gain":
-            keys = sorted(self.gain_mid, key=lambda f: abs(float(np.mean(self.gain_mid[f]))))
-            keys = keys[: int(round(len(keys) * shared_progress))]
+        n_net = int(round(len(self.net) * net_progress))
+        if n_net:
             ax.add_collection(LineCollection(
-                [self.feat[f] for f in keys],
-                colors=[gain_colour(float(np.mean(self.gain_mid[f]))) for f in keys],
-                linewidths=4.2, alpha=alpha, capstyle="round"))
-        elif n:
-            ax.add_collection(LineCollection(self.feat[:n], colors=ACCENT, linewidths=3.6,
-                                             alpha=alpha, capstyle="round"))
+                self.net[:n_net], colors=NAVY_LINE, alpha=alpha,
+                linewidths=[0.8 + 2.4 * t / tmax for t in self.net_w[:n_net]]))
+        if shared_progress > 0:
+            if mode == "gain":
+                keys = sorted(self.gain_mid, key=lambda f: abs(self.gain_mid[f]))
+                keys = keys[: int(round(len(keys) * shared_progress))]
+                ax.add_collection(LineCollection(
+                    [self.feat[f] for f in keys],
+                    colors=[gain_colour(self.gain_mid[f]) for f in keys],
+                    linewidths=4.5, alpha=alpha, capstyle="round"))
+            else:
+                n = int(round(len(self.feat) * shared_progress))
+                ax.add_collection(LineCollection(self.feat[:n], colors=GREEN, linewidths=3.6,
+                                                 alpha=alpha, capstyle="round"))
         x0, x1, y0, y1 = self.bounds
-        pad = 0.08 * (x1 - x0)
+        pad = 0.06 * (x1 - x0)
         ax.set_xlim(x0 - pad, x1 + pad)
         ax.set_ylim(y0 - pad, y1 + pad)
         ax.set_aspect("equal", adjustable="datalim")
         return ax
 
-    def timeline_axes(self, fig, rect, progress, alpha=1.0, show_after=True):
-        u = self.unit
-        w0, w1 = self.d["meta"]["windows"][u["w"]]
-        win = TimeWindow("w", int(w0 * 60), int(w1 * 60))
+    def gain_legend(self, fig, x, y, alpha=1.0):
+        for i, (lab, c) in enumerate([("kevesebb várakozás", GREEN), ("több", WORSE)]):
+            yy = y - i * 0.028
+            fig.lines.append(plt.Line2D([x, x + 0.035], [yy, yy], transform=fig.transFigure,
+                                        color=c, lw=5, solid_capstyle="round", alpha=alpha))
+            self.label(fig, x + 0.048, yy, lab, size=12, alpha=alpha)
+
+    # ---------- timeline ----------
+    def after_deps(self, progress):
         offs = self.d["offset_by_line"]
-        before = np.array([t for t, _ in u["deps"]])
-        after = np.array([t + offs[li] * progress for t, li in u["deps"]])
-        cols = {ln: (SLOTS[i] if i < len(SLOTS) else OTHER) for i, ln in enumerate(u["lines"])}
-        dot_cols = np.array([cols.get(self.d["lines"][li], OTHER) for _, li in u["deps"]])
-        rows = [("Ma", before, SAW_BEFORE, 1.0)]
+        return np.array([t + offs[li] * progress for t, li in self.unit["deps"]])
+
+    def mean_after(self, progress):
+        return mean_wait_s(self.after_deps(progress) * 60, self.win) / 60
+
+    def timeline_axes(self, fig, rect, progress, alpha=1.0, show_after=True):
+        w0, w1 = self.w0, self.w1
+        before = np.array([t for t, _ in self.unit["deps"]])
+        rows = [("ma", before, SLATE, MUTED, 1.0)]
         if show_after:
-            rows.append(("Eltolással", after, SAW_AFTER, 0.0))
+            rows.append(("eltolva", self.after_deps(progress), GREEN_MID, GREEN, 0.0))
         ax = fig.add_axes(rect)
         ax.set_axis_off()
-        ax.set_xlim(w0 - (w1 - w0) * 0.20, w1 + 2)
-        ax.set_ylim(-0.25, 1.9)
+        ax.set_xlim(w0 - (w1 - w0) * 0.13, w1 + 1)
+        ax.set_ylim(-0.22, 1.85)
         hmax = 30.0
-        for t in np.arange(w0, w1 + 0.1, 30):
-            ax.plot([t, t], [-0.05, 1.82], color=GRID, lw=1, alpha=alpha, zorder=0)
-            ax.text(t, -0.2, hhmm(t), ha="center", va="center", fontsize=13, color=INK2,
-                    alpha=alpha)
-        for label, deps, fill, base in rows:
+        for t in np.arange(w0, w1 + 0.1, 60):
+            ax.text(t, -0.17, hhmm(t), ha="center", va="center", fontsize=12, color=SLATE,
+                    fontfamily=MONO, alpha=alpha)
+        for label, deps, fill, dot, base in rows:
             d = np.sort(deps)
             inside = d[(d > w0) & (d < w1)]
             nxt_after = d[d >= w1][0]
@@ -167,176 +222,111 @@ class Media:
                 prev = end
             xs.append(w1)
             ys.append(0.0)
-            ax.fill(xs, base + np.array(ys) / hmax * 0.72, color=fill, alpha=alpha, lw=0,
-                    zorder=1)
-            ax.plot([w0, w1], [base, base], color="#c2c2c2", lw=1, alpha=alpha, zorder=2)
-            mw = mean_wait_s(deps * 60, win) / 60
-            ax.plot([w0, w1], [base + mw / hmax * 0.72] * 2, color=INK, lw=1.6, ls=(0, (4, 3)),
-                    alpha=alpha, zorder=3)
-            lx = w0 - (w1 - w0) * 0.19
-            ax.text(lx, base + 0.42, label, fontsize=17, fontweight="bold", color=INK,
-                    alpha=alpha, va="center")
-            ax.text(lx, base + 0.18, f"átlag {f1(mw)} perc", fontsize=15, color=INK,
-                    alpha=alpha, va="center")
+            yy = base + np.array(ys) / hmax * 0.72
+            ax.fill(xs, yy, color=fill, alpha=0.45 * alpha, lw=0, zorder=1)
+            ax.plot(xs, yy, color=dot, lw=1.2, alpha=0.8 * alpha, zorder=2)
+            mw = mean_wait_s(deps * 60, self.win) / 60
+            ax.plot([w0, w1], [base + mw / hmax * 0.72] * 2, color=WHITE, lw=1.4,
+                    ls=(0, (4, 3)), alpha=0.8 * alpha, zorder=3)
+            ax.text(w0 - (w1 - w0) * 0.12, base + 0.12, label.upper(), fontsize=13,
+                    fontfamily=MONO, color=dot, alpha=alpha, va="center")
             m = (deps >= w0) & (deps <= w1)
-            ax.scatter(deps[m], np.full(m.sum(), base), s=110, c=list(dot_cols[m]),
-                       edgecolors=PAGE, linewidths=2, alpha=alpha, zorder=4)
+            ax.scatter(deps[m], np.full(m.sum(), base), s=70, c=dot, edgecolors=BG,
+                       linewidths=2, alpha=alpha, zorder=4)
         return ax
 
-    def legend_lines(self, fig, x, y, alpha=1.0):
-        offs = self.d["offset_by_line"]
-        for i, ln in enumerate(self.unit["lines"]):
-            o = offs[self.d["lines"].index(ln)]
-            xi, yi = x + (i % 2) * 0.45, y - (i // 2) * 0.032
-            fig.text(xi, yi, "●", color=SLOTS[i] if i < len(SLOTS) else OTHER, fontsize=17,
-                     va="center", alpha=alpha)
-            fig.text(xi + 0.028, yi, f"{ln}. vonal: {shift_text(o)}", fontsize=15, color=INK2,
-                     va="center", alpha=alpha)
-
-    def tiles(self, fig, y, h, alpha=1.0):
+    # ---------- stats ----------
+    def stats(self, fig, y, alpha=1.0, size=44):
         a = self.all
         items = [
-            (f"{f1(a['excess_removed_pct'])}%", "kevesebb többletvárakozás\na közös szakaszokon"),
-            (f"{f1(self.byw['midday']['excess_removed_pct'])}%",
-             "napközben, amikor\na menetrend ütemes"),
-            (f"{a['chained_peak_vehicles_before']} → {a['chained_peak_vehicles_after']}",
-             f"becsült busz csúcsban,\n{thousands(a['vehicle_km_after'])} km/nap változatlan"),
+            (f"{f1(a['excess_removed_pct'])}%", "kevesebb\ntöbbletvárakozás"),
+            (f"{self.extra_buses}", "új busz"),
+            (f"{thousands(a['vehicle_km_after'])}", "km/nap,\nváltozatlan"),
         ]
-        gap, x0 = 0.02, 0.05
-        w = (0.90 - gap * (len(items) - 1)) / len(items)
         for i, (v, k) in enumerate(items):
-            x = x0 + i * (w + gap)
-            fig.patches.append(FancyBboxPatch(
-                (x, y), w, h, boxstyle="round,pad=0,rounding_size=0.012",
-                transform=fig.transFigure, facecolor="white", edgecolor="#e2e2e2", lw=1.2,
-                alpha=alpha))
-            fig.text(x + 0.025, y + h * 0.66, v, fontsize=34, fontweight="bold", color=INK,
-                     va="center", alpha=alpha)
-            fig.text(x + 0.025, y + h * 0.27, k, fontsize=13.5, color=INK2, va="center",
-                     linespacing=1.3, alpha=alpha)
+            x = 0.06 + i * 0.31
+            fig.text(x, y, v, fontsize=size, fontweight="bold", color=GREEN, va="center",
+                     alpha=alpha)
+            fig.text(x, y - 0.038, k.upper(), fontfamily=MONO, fontsize=12, color=MUTED,
+                     va="top", linespacing=1.4, alpha=alpha)
 
-    def header(self, fig, alpha=1.0, big=False):
-        fig.text(0.05, 0.955, "NYÍREGYHÁZA, HELYI BUSZHÁLÓZAT", fontsize=14, color=ACCENT,
-                 fontweight="bold", alpha=alpha)
-        if big:
-            fig.text(0.05, 0.875, "Ugyanannyi busz,\negyenletesebb követés", fontsize=50,
-                     fontweight="bold", color=INK, va="center", linespacing=1.05, alpha=alpha)
-        else:
-            fig.text(0.05, 0.915, "Ugyanannyi busz, egyenletesebb követés", fontsize=30,
-                     fontweight="bold", color=INK, va="center", alpha=alpha)
-
-    def footer(self, fig, alpha=1.0):
-        fig.text(0.05, 0.025, "Forrás: KTI nyilvános GTFS menetrend (CC0), hétköznap "
-                 f"{self.d['meta']['date'].replace('-', '.')}. Saját számítás.",
-                 fontsize=12, color=INK2, alpha=alpha)
-        fig.text(0.95, 0.025, "Optifind", fontsize=15, fontweight="bold", color=ACCENT,
-                 ha="right", alpha=alpha)
-
-    def example_caption(self, fig, y, alpha=1.0):
-        u = self.unit
-        w0, w1 = self.d["meta"]["windows"][u["w"]]
-        fig.text(0.05, y, f"Példa: {u['from']} → {u['to']}, {WIN_HU[u['w']]} {hhmm(w0)} és "
-                 f"{hhmm(w1)} között", fontsize=17, fontweight="bold", color=INK, alpha=alpha)
-        fig.text(0.05, y - 0.027, f"{u['n']} busz {len(u['lines'])} vonallal. A fűrészfog "
-                 "magassága: mennyit vár, aki abban a percben ér a megállóba.", fontsize=14,
-                 color=INK2, alpha=alpha)
+    def headline(self, fig, y, size=54, alpha=1.0):
+        fig.text(0.06, y, "Ugyanannyi busz,\negyenletesebb követés.", fontsize=size,
+                 fontweight="bold", color=WHITE, va="center", linespacing=1.02, alpha=alpha)
 
     # ---------- still image ----------
     def still(self, path):
         fig = plt.figure(figsize=(W_PX / DPI, H_PX / DPI), dpi=DPI)
-        self.header(fig, big=True)
-        fig.text(0.05, 0.775, f"Ha a vonalak menetrendjét legfeljebb {self.all['max_shift_min']} "
-                 "perccel eltoljuk, a közös szakaszokon\negyenletesebben jönnek a buszok. "
-                 "Új busz, extra kilométer és új járat nélkül.", fontsize=17, color=INK,
-                 va="center", linespacing=1.35)
-        self.map_axes(fig, [0.03, 0.47, 0.60, 0.27], mode="gain")
-        fig.text(0.65, 0.715, "Napközben, közös szakaszok", fontsize=15, fontweight="bold",
-                 color=INK)
-        legend = [("legalább 1 perccel kevesebb várakozás", "#2370cd"),
-                  ("kicsit kevesebb", "#6aabf1"), ("nagyjából változatlan", "#8f8f8f"),
-                  ("kicsit több", "#f39a9a"), ("legalább 1 perccel több", "#ec4647")]
-        for i, (lab, c) in enumerate(legend):
-            yy = 0.685 - i * 0.03
-            fig.lines.append(plt.Line2D([0.65, 0.685], [yy, yy], transform=fig.transFigure,
-                                        color=c, lw=5, solid_capstyle="round"))
-            fig.text(0.695, yy, lab, fontsize=13, color=INK2, va="center")
-        mid = self.byw["midday"]
-        fig.text(0.65, 0.505, f"{mid['improved_1min_plus']} szakaszon legalább 1 perccel\n"
-                 f"jobb, {mid['worse_1min_plus']} szakaszon legalább 1 perccel\nrosszabb.",
-                 fontsize=13, color=INK2, va="center", linespacing=1.35)
-        self.example_caption(fig, 0.445)
-        self.timeline_axes(fig, [0.05, 0.225, 0.90, 0.185], progress=1.0)
-        self.tiles(fig, 0.065, 0.13)
-        self.footer(fig)
+        self.background(fig)
+        self.label(fig, 0.06, 0.95, "Nyíregyháza · helyi buszhálózat", color=GREEN)
+        self.headline(fig, 0.865)
+        self.map_axes(fig, [0.04, 0.42, 0.92, 0.36], mode="gain")
+        self.gain_legend(fig, 0.66, 0.445)
+        u = self.unit
+        self.label(fig, 0.06, 0.385, f"{u['from']} → {u['to']}, {hhmm(self.w0)}-{hhmm(self.w1)}",
+                   size=12)
+        fig.text(0.94, 0.385, f"{f1(u['wb'])} → {f1(u['wa'])} perc", fontsize=24,
+                 fontweight="bold", color=WHITE, ha="right", va="center")
+        self.timeline_axes(fig, [0.06, 0.20, 0.88, 0.165], progress=1.0)
+        self.stats(fig, 0.15, size=40)
+        self.source(fig)
+        self.wordmark(fig, 0.94, 0.038, size=26)
         fig.savefig(path, dpi=DPI)
         plt.close(fig)
 
     # ---------- video ----------
-    SCENES = [("title", 4.0), ("network", 5.0), ("timeline", 9.0), ("gain", 4.0), ("tiles", 6.0)]
+    SCENES = [("title", 3.5), ("network", 5.0), ("timeline", 8.5), ("gain", 4.0), ("end", 5.0)]
 
     def frame(self, fig, t):
         fig.clf()
+        self.background(fig)
         start = 0.0
-        name, dur = self.SCENES[-1]
-        for name, dur in self.SCENES:  # noqa: B007
+        name = self.SCENES[-1][0]
+        for nm, dur in self.SCENES:
             if t < start + dur:
+                name = nm
                 break
             start += dur
         s = t - start
-        fade_in = ease(s / 0.6)
+        fade = ease(s / 0.6)
+        small_head = name != "title"
+        if small_head:
+            self.label(fig, 0.06, 0.95, "Nyíregyháza · helyi buszhálózat", color=GREEN)
+            fig.text(0.06, 0.905, "Ugyanannyi busz, egyenletesebb követés.", fontsize=26,
+                     fontweight="bold", color=WHITE, va="center")
         if name == "title":
-            self.header(fig, big=True, alpha=fade_in)
-            fig.text(0.05, 0.74, "Ahol több vonal halad ugyanazon az utcán,\naz utas azzal megy, "
-                     "amelyik előbb jön.\n\nMi történik, ha a vonalak menetrendjét\n"
-                     f"legfeljebb {self.all['max_shift_min']} perccel eltoljuk?", fontsize=26,
-                     color=INK, va="top", linespacing=1.4, alpha=ease((s - 0.6) / 0.8))
-            self.map_axes(fig, [0.05, 0.08, 0.90, 0.34], shared_progress=0, alpha=fade_in)
+            self.label(fig, 0.06, 0.66, "Nyíregyháza · helyi buszhálózat", color=GREEN,
+                       alpha=fade)
+            self.headline(fig, 0.57 + 0.02 * (1 - fade), size=62, alpha=fade)
+            self.map_axes(fig, [0.04, 0.06, 0.92, 0.34], shared_progress=0,
+                          alpha=0.7 * ease((s - 0.4) / 1.2))
         elif name == "network":
-            self.header(fig)
-            fig.text(0.05, 0.86, f"{len(self.feat)} közös utcaszakasz, ahol legalább két vonal "
-                     "jár együtt", fontsize=20, color=INK, alpha=fade_in)
-            fig.text(0.05, 0.83, "és ma sem kell 30 percnél tovább várni a buszra",
-                     fontsize=16, color=INK2, alpha=fade_in)
-            self.map_axes(fig, [0.03, 0.10, 0.94, 0.70], shared_progress=ease((s - 0.5) / 3.5))
+            self.map_axes(fig, [0.04, 0.12, 0.92, 0.72], net_progress=ease(s / 1.6),
+                          shared_progress=ease((s - 1.4) / 2.6))
+            self.label(fig, 0.06, 0.84, f"{len(self.feat)} közös szakasz", color=GREEN,
+                       alpha=ease((s - 1.4) / 0.6), size=16)
         elif name == "timeline":
-            self.header(fig)
-            self.example_caption(fig, 0.855)
-            p = ease((s - 3.5) / 3.0)
-            self.timeline_axes(fig, [0.05, 0.36, 0.90, 0.44], progress=p, show_after=s > 0.8)
-            self.legend_lines(fig, 0.05, 0.30, alpha=ease((s - 3.5) / 0.8))
-            msg = ("Ma a buszok sokszor szorosan egymás után jönnek, utánuk hosszú szünet."
-                   if s < 3.5 else "Néhány perces eltolás után egyenletesebben jönnek.")
-            fig.text(0.05, 0.19, msg, fontsize=20, fontweight="bold", color=INK)
             u = self.unit
-            fig.text(0.05, 0.15, f"Átlagos várakozás {f1(u['wb'])} helyett {f1(u['wa'])} perc, "
-                     f"leghosszabb szünet {u['gb']:.0f} helyett {u['ga']:.0f} perc.",
-                     fontsize=17, color=INK2, alpha=ease((s - 6.5) / 0.8))
+            self.label(fig, 0.06, 0.82, f"{u['from']} → {u['to']}", size=15, alpha=fade)
+            self.label(fig, 0.06, 0.79, f"{hhmm(self.w0)}-{hhmm(self.w1)}", size=15, alpha=fade)
+            p = ease((s - 2.5) / 3.5)
+            self.timeline_axes(fig, [0.06, 0.30, 0.88, 0.42], progress=p, show_after=s > 0.6)
+            fig.text(0.06, 0.19, f"{f1(u['wb'])}", fontsize=64, fontweight="bold", color=MUTED,
+                     va="center", alpha=fade)
+            fig.text(0.30, 0.19, "→", fontsize=50, color=SLATE, va="center", alpha=fade)
+            fig.text(0.42, 0.19, f"{f1(self.mean_after(p))}", fontsize=64, fontweight="bold",
+                     color=GREEN, va="center", alpha=fade)
+            self.label(fig, 0.06, 0.12, "átlagos várakozás, perc", size=13, alpha=fade)
         elif name == "gain":
-            self.header(fig)
-            fig.text(0.05, 0.86, "Az egész hálózaton, napközben", fontsize=20, color=INK)
-            fig.text(0.05, 0.83, "kék: kevesebb várakozás, piros: több, szürke: nagyjából "
-                     "ugyanannyi", fontsize=16, color=INK2)
-            self.map_axes(fig, [0.03, 0.10, 0.94, 0.70], shared_progress=ease(s / 1.5),
+            self.map_axes(fig, [0.04, 0.12, 0.92, 0.72], shared_progress=ease(s / 1.5),
                           mode="gain")
+            self.gain_legend(fig, 0.66, 0.15, alpha=ease((s - 1.0) / 0.6))
         else:
-            self.header(fig)
-            fig.text(0.05, 0.85, "Ugyanannyi erőforrásból", fontsize=22, color=INK, alpha=fade_in)
-            self.tiles(fig, 0.62, 0.17, alpha=fade_in)
-            a = self.all
-            fig.text(0.05, 0.55, f"Átlagosan {f1(a['mean_wait_before_min'])} helyett "
-                     f"{f1(a['mean_wait_after_min'])} perc várakozás a vizsgált szakaszokon.\n"
-                     "Szerény, de olcsó első lépés. A nagyobb lehetőség a közös ütem:\n"
-                     "ha az egy utcán járó vonalak azonos alapütemre kerülnek.",
-                     fontsize=20, color=INK, va="top", linespacing=1.45,
-                     alpha=ease((s - 0.8) / 0.8))
-            fig.text(0.05, 0.38, "Amit a modell nem lát: vonatcsatlakozás, iskolakezdés, "
-                     "műszakok,\nsofőrbeosztás. Minden eltolást ezekhez képest ellenőrizni kell.",
-                     fontsize=16, color=INK2, va="top", linespacing=1.4,
-                     alpha=ease((s - 1.6) / 0.8))
-            fig.text(0.05, 0.22, "Interaktív térkép, módszertan és kód:\na link a bejegyzésben.",
-                     fontsize=24, fontweight="bold", color=ACCENT, va="top", linespacing=1.3,
-                     alpha=ease((s - 2.4) / 0.8))
-        self.footer(fig)
+            self.stats(fig, 0.62, alpha=fade, size=56)
+            self.wordmark(fig, 0.5, 0.30, size=54, ha="center", alpha=ease((s - 1.2) / 0.8))
+        self.source(fig)
+        if name != "end":
+            self.wordmark(fig, 0.94, 0.038, size=26)
 
     def video(self, path, fps):
         total = sum(d for _, d in self.SCENES)
@@ -346,7 +336,7 @@ class Media:
         with writer.saving(fig, str(path), DPI):
             for i in range(int(total * fps)):
                 self.frame(fig, i / fps)
-                writer.grab_frame(facecolor=PAGE)
+                writer.grab_frame(facecolor=BG)
         plt.close(fig)
         return total
 
@@ -373,7 +363,7 @@ def main() -> None:
     shutil.copyfile(png, ROOT / "site" / "assets" / "preview.png")
     print(f"wrote {png.relative_to(ROOT)}")
     if args.preview_frames:
-        m.frames_png([2.5, 7.0, 10.5, 16.0, 20.0, 25.0], args.preview_frames)
+        m.frames_png([2.5, 7.5, 10.0, 15.5, 19.0, 25.0], args.preview_frames)
     elif not args.no_video:
         mp4 = OUT / "coordination_video.mp4"
         secs = m.video(mp4, args.fps)
