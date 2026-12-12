@@ -1,0 +1,5 @@
+window,segment_windows,mean_wait_before_min,mean_wait_after_min,even_spacing_wait_min,excess_wait_before_min,excess_wait_after_min,excess_removed_pct,improved_1min_plus,worse_1min_plus,vehicle_km_before,vehicle_km_after,vehicle_hours_before,vehicle_hours_after,trips_before,trips_after,lower_bound_vehicles_before,lower_bound_vehicles_after,chained_peak_vehicles_before,chained_peak_vehicles_after,lines_moved,max_shift_min,max_gap_min
+am_peak,177,7.31,7.17,5.62,1.69,1.55,7.9,14,3,14688.1,14688.1,675.3,675.3,1236,1236,73,73,90,89,38,5,30
+midday,161,9.56,9.24,8.01,1.55,1.23,20.6,25,4,14688.1,14688.1,675.3,675.3,1236,1236,73,73,90,89,38,5,30
+pm_peak,235,7.95,7.8,6.21,1.75,1.59,9.0,15,12,14688.1,14688.1,675.3,675.3,1236,1236,73,73,90,89,38,5,30
+all,573,8.2,8.01,6.53,1.67,1.48,11.7,54,19,14688.1,14688.1,675.3,675.3,1236,1236,73,73,90,89,38,5,30

@@ -36,10 +36,13 @@ from nyiregy.network import (
     stop_departures,
 )
 from nyiregy.paths import PROCESSED
-from nyiregy.vehicles import ChainParams, add_terminal_xy, fleet_estimate
-
-LAYOVER_GRID = (3.0, 5.0, 8.0, 10.0)
-RADIUS_GRID = (100.0, 300.0, 800.0)
+from nyiregy.vehicles import (
+    LAYOVER_GRID,
+    RADIUS_GRID,
+    ChainParams,
+    add_terminal_xy,
+    fleet_estimate,
+)
 
 
 def check_distance_units(g: dict[str, pd.DataFrame]) -> pd.Series:

@@ -1,0 +1,4 @@
+max_shift_min,lines_moved,all_excess_removed_pct_without_fleet_limit,chained_peak_vehicles,lower_bound_vehicles,am_peak_excess_removed_pct,midday_excess_removed_pct,pm_peak_excess_removed_pct,all_excess_removed_pct,all_mean_wait_after_min
+3,36,9.7,90,73,5.7,19.0,5.9,9.2,8.05
+5,38,12.6,89,73,7.9,20.6,9.0,11.7,8.01
+10,36,15.1,90,72,10.1,25.3,11.5,14.7,7.96

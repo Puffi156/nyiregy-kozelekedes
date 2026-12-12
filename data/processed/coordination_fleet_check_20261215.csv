@@ -1,0 +1,13 @@
+min_layover_min,link_radius_m,lower_bound_before,lower_bound_after,chained_peak_before,chained_peak_after,excess_vehicles,default
+3.0,100.0,70,70,86,84,0,False
+3.0,300.0,70,70,90,87,0,False
+3.0,800.0,70,70,86,83,0,False
+5.0,100.0,73,73,87,86,0,False
+5.0,300.0,73,73,90,89,0,True
+5.0,800.0,73,73,86,85,0,False
+8.0,100.0,78,76,93,90,0,False
+8.0,300.0,78,76,94,93,0,False
+8.0,800.0,78,76,91,90,0,False
+10.0,100.0,83,80,93,92,0,False
+10.0,300.0,83,80,96,94,0,False
+10.0,800.0,83,80,95,92,0,False

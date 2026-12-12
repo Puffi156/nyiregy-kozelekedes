@@ -84,3 +84,49 @@ range, plus `calendar_dates` additions, minus `calendar_dates` removals.
 departures per stop place for 07:00-08:00 and 10:00-11:00 as two layers; the popup lists the full
 hourly profile and the lines. Base map: © OpenStreetMap contributors (ODbL). Timetable: KTI GTFS
 (CC0). The HTML loads Leaflet from a CDN, so it needs an internet connection to display.
+
+## 6. Phase 2, step 1: coordinated headways on shared corridors
+
+Script: `scripts/coordinate_headways.py`, code: `src/nyiregy/coordination.py`.
+
+- **What changes.** Each line number may be moved in time by a whole number of minutes, at most
+  `--max-shift` (default 5) in either direction. All variants and both directions of the line move
+  together and the shift applies to the whole day. No trip is added, removed or re-routed, and run
+  times stay as they are. Vehicle-km and vehicle-hours are therefore identical by construction;
+  the script recomputes them to show it.
+- **Where it is judged.** A *segment-window* is a directed stop-place to stop-place hop used by at
+  least two line numbers, in one of three windows: morning peak 06-08, midday 09-12, afternoon peak
+  14-16. It is kept only if, in today's timetable, nobody arriving inside the window waits more than
+  `--max-gap` (default 30) minutes for the next bus on that hop. This keeps corridors with regular
+  service and leaves out hops whose buses cluster around a few moments, such as runs timed to
+  school or factory shift times.
+- **Metric.** Mean wait of a passenger who arrives at a uniformly random moment inside the window
+  and takes the first bus along the hop. Reference value: the wait if the same number of buses were
+  perfectly evenly spaced (window length / (2 × departures)). *Excess wait* is the difference; the
+  headline figure is the share of excess wait removed.
+- **Assumptions.**
+  - On a shared hop every line is an equally good choice. This holds for travel along the shared
+    part only; a passenger who needs a specific branch does not benefit in the same way.
+  - Passengers arrive at random. Reasonable at short headways; at 20-30 minute headways many
+    people use the timetable, so the gain in actual waiting is smaller than the metric suggests,
+    while the gain in "turn up and go" convenience is what the metric measures.
+  - Every segment-window counts equally, because there is no demand data. Long shared corridors
+    have more hops and therefore more weight.
+- **Search.** Coordinate descent over lines with eight start orders (fixed seed). The objective is
+  the mean over all segment-windows of the three windows together, so a shift that helps one
+  period by hurting another is not chosen.
+- **Resource constraint.** A shift is accepted only if, for every combination of minimum layover
+  (3, 5, 8, 10 min) and link radius (100, 300, 800 m), neither the concurrency lower bound nor the
+  chained peak exceeds the value for today's timetable with the same parameters. The result
+  without this constraint is also reported, to show what it costs.
+- **Sensitivity.** Shift limits of 3, 5 and 10 minutes (`coordination_sensitivity_*.csv`).
+- **Limitations.**
+  - A shift moves every connection the line has today: train connections at the railway station,
+    school start times, factory shifts and timed transfers between lines. None of these are
+    modelled; each proposed shift needs a check against them before it could be used.
+  - Driver shifts, breaks and depot runs are not in the data, so "no extra buses" refers to the
+    fleet estimate described in section 4, not to real vehicle duties.
+  - Only whole-line, whole-day shifts are tested. Changing headways (for example making lines on
+    one corridor all run every 20 or every 30 minutes) or period-specific timetables could give
+    more and is a separate step.
+  - The search finds a good local optimum, not a proven best solution.
