@@ -1,0 +1,405 @@
+from_place,from_name,to_place,to_name,trips_day,n_lines,lines,am_peak_trips,am_peak_avg_headway_min,am_peak_median_gap_min,am_peak_max_gap_min,am_peak_gap_cv,midday_trips,midday_avg_headway_min,midday_median_gap_min,midday_max_gap_min,midday_gap_cv
+hkir_221961,"Nyíregyháza, Országzászló tér",hkir_221976,"Nyíregyháza, Szabolcs utca",256,18,3 7 8 10 20 22 24 30 44 45 90 900 901 H30 H31 H35 H38 H40,44,2.73,2.0,7.0,0.71,34,5.29,5.0,11.0,0.6
+hkir_221899,"Nyíregyháza, Rákóczi utca 50.",hkir_221826,"Nyíregyháza, Búza tér",252,16,1 2 4 12 14 17 19 20 27 49 51 92 902 H32 H38 H40,36,3.33,2.0,11.0,0.74,44,4.09,3.0,9.0,0.65
+hkir_221848,"Nyíregyháza, Jósaváros",hkir_221779,"Nyíregyháza, Jósavárosi templom",247,14,5 7 8 12 14 27 44 55 90 92 94 900 901 902,37,3.24,3.0,8.0,0.62,33,5.45,4.0,15.0,0.75
+hkir_221779,"Nyíregyháza, Jósavárosi templom",hkir_221849,"Nyíregyháza, Jósavárosi Piac",246,14,5 7 8 12 14 25 26 27 44 51 55 90 92 94,40,3.0,2.0,8.0,0.66,36,5.0,2.0,15.0,0.92
+hkir_221942,"Nyíregyháza, Krúdy Gyula utca",hkir_221894,"Nyíregyháza, Pazonyi tér",209,12,5 7 12 14 25 26 27 44 51 55 90 92,33,3.64,3.5,12.0,0.72,30,6.0,4.0,15.0,0.82
+hkir_221849,"Nyíregyháza, Jósavárosi Piac",hkir_221942,"Nyíregyháza, Krúdy Gyula utca",209,12,5 7 12 14 25 26 27 44 51 55 90 92,33,3.64,3.5,11.0,0.7,30,6.0,4.0,15.0,0.82
+hkir_221894,"Nyíregyháza, Pazonyi tér",hkir_221849,"Nyíregyháza, Jósavárosi Piac",208,12,5 7 12 14 25 27 44 55 90 92 901 902,33,3.64,3.0,9.0,0.71,27,6.67,6.0,15.0,0.76
+hkir_221738,"Nyíregyháza, Csaló köz",hkir_221848,"Nyíregyháza, Jósaváros",197,11,5 7 8 12 14 27 55 90 92 94 900,32,3.75,4.0,8.0,0.54,27,6.67,6.0,15.0,0.74
+hkir_221895,"Nyíregyháza, Petőfi tér",hkir_221935,"Nyíregyháza, vasútállomás",194,12,10 12 14 21 25 26 29 93 95 900 901 902,29,4.14,3.0,13.0,0.98,30,6.0,4.0,13.0,0.81
+hkir_221849,"Nyíregyháza, Jósavárosi Piac",hkir_221848,"Nyíregyháza, Jósaváros",192,12,5 7 12 14 27 44 55 90 92 94 901 902,30,4.0,3.0,10.0,0.85,24,7.5,6.0,16.0,0.68
+hkir_221874,"Nyíregyháza, Mező utca 5.",hkir_221899,"Nyíregyháza, Rákóczi utca 50.",183,13,2 4 14 17 19 20 27 49 92 902 H32 H38 H40,29,4.14,3.0,11.0,0.84,26,6.92,6.0,12.0,0.4
+hkir_221826,"Nyíregyháza, Búza tér",hkir_221940,"Nyíregyháza, Vay Ádám körút",178,12,2 4 14 17 19 20 27 49 51 92 902 H32,27,4.44,3.0,15.0,0.83,27,6.67,7.0,13.0,0.51
+hkir_221823,"Nyíregyháza, Bujtos utca",hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",178,10,2 4 5 7 13 44 55 900 901 H32,26,4.62,5.0,11.0,0.73,24,7.5,6.0,14.0,0.59
+hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",hkir_221823,"Nyíregyháza, Bujtos utca",176,8,2 4 5 7 13 44 55 H32,26,4.62,3.0,14.0,0.93,24,7.5,4.0,21.0,0.94
+hkir_221940,"Nyíregyháza, Vay Ádám körút",hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",176,10,2 4 11 13 17 19 20 49 51 H32,27,4.44,3.5,14.0,0.89,27,6.67,5.0,15.0,0.63
+hkir_221826,"Nyíregyháza, Búza tér",hkir_221873,"Nyíregyháza, Mező utca",175,12,2 4 14 17 19 21 27 49 92 H32 H38 H40,24,5.0,3.0,13.0,0.8,26,6.92,5.0,18.0,0.7
+hkir_221976,"Nyíregyháza, Szabolcs utca",hkir_221982,"Nyíregyháza, Toldi utca (autóbusz-állomás)",173,8,7 8 10 20 44 900 901 H40,28,4.29,3.0,11.0,0.68,26,6.92,7.0,13.0,0.48
+hkir_221940,"Nyíregyháza, Vay Ádám körút",hkir_221826,"Nyíregyháza, Búza tér",170,12,2 4 14 17 19 21 27 49 51 92 900 H32,23,5.22,4.5,12.0,0.78,27,6.67,5.0,18.0,0.79
+hkir_221889,"Nyíregyháza, Örökösföldi piac",hkir_221827,"Nyíregyháza, Család utca, hőközpont",168,15,5 10 17 19 20 21 25 49 55 93 95 97 900 901 902,26,4.62,4.0,15.0,0.76,24,7.5,7.0,14.0,0.44
+hkir_221888,"Nyíregyháza, Örökösföld",hkir_221977,"Nyíregyháza, Szalag utca",168,15,5 10 17 19 20 21 25 49 55 93 95 97 900 901 902,25,4.8,4.5,15.0,0.77,24,7.5,7.0,14.0,0.44
+hkir_221977,"Nyíregyháza, Szalag utca",hkir_221889,"Nyíregyháza, Örökösföldi piac",168,15,5 10 17 19 20 21 25 49 55 93 95 97 900 901 902,26,4.62,4.0,15.0,0.77,24,7.5,7.0,14.0,0.44
+hkir_221982,"Nyíregyháza, Toldi utca (autóbusz-állomás)",hkir_221976,"Nyíregyháza, Szabolcs utca",163,7,7 8 10 21 44 900 H40,22,5.45,4.0,17.0,0.84,26,6.92,7.0,15.0,0.73
+hkir_221848,"Nyíregyháza, Jósaváros",hkir_221738,"Nyíregyháza, Csaló köz",163,9,5 7 12 14 27 55 90 92 94,28,4.29,2.0,12.0,0.89,21,8.57,10.0,16.0,0.61
+hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",hkir_221827,"Nyíregyháza, Család utca, hőközpont",159,10,5 10 17 19 21 25 26 55 93 95,27,4.44,3.5,14.0,0.89,25,7.2,6.0,14.0,0.64
+hkir_221857,"Nyíregyháza, konzervgyár",hkir_221895,"Nyíregyháza, Petőfi tér",154,11,12 14 21 25 26 29 93 95 900 901 902,21,5.71,3.0,20.0,0.99,24,7.5,4.0,18.0,0.8
+hkir_221935,"Nyíregyháza, vasútállomás",hkir_221982,"Nyíregyháza, Toldi utca (autóbusz-állomás)",152,6,7 8 10 21 44 900,20,6.0,4.0,17.0,0.86,24,7.5,7.0,15.0,0.64
+hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",hkir_221940,"Nyíregyháza, Vay Ádám körút",150,9,2 4 13 17 19 21 49 900 H32,20,6.0,6.0,15.0,0.73,24,7.5,6.0,18.0,0.65
+hkir_221977,"Nyíregyháza, Szalag utca",hkir_221888,"Nyíregyháza, Örökösföld",147,12,5 10 17 19 25 26 49 51 55 93 95 97,25,4.8,4.0,14.0,0.88,22,8.18,8.0,14.0,0.41
+hkir_221889,"Nyíregyháza, Örökösföldi piac",hkir_221977,"Nyíregyháza, Szalag utca",147,12,5 10 17 19 25 26 49 51 55 93 95 97,26,4.62,5.0,14.0,0.87,22,8.18,8.0,14.0,0.41
+hkir_221827,"Nyíregyháza, Család utca, hőközpont",hkir_221889,"Nyíregyháza, Örökösföldi piac",147,12,5 10 17 19 25 26 49 51 55 93 95 97,27,4.44,4.0,14.0,0.9,22,8.18,8.0,14.0,0.41
+hkir_221971,"Nyíregyháza, Schmidt Mihály utca",hkir_221738,"Nyíregyháza, Csaló köz",146,8,5 8 12 27 55 90 92 94,23,5.22,4.5,14.0,0.64,21,8.57,9.0,19.0,0.88
+hkir_221914,"Nyíregyháza, Sóstói úti kórház",hkir_221971,"Nyíregyháza, Schmidt Mihály utca",146,8,5 8 12 27 55 90 92 94,23,5.22,4.5,14.0,0.64,21,8.57,9.0,19.0,0.88
+hkir_221827,"Nyíregyháza, Család utca, hőközpont",hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",146,12,5 10 17 19 20 25 55 93 95 900 901 902,22,5.45,5.0,15.0,0.69,21,8.57,7.0,16.0,0.55
+hkir_221894,"Nyíregyháza, Pazonyi tér",hkir_221811,"Nyíregyháza, Nyár utca",140,9,5 7 14 27 44 51 55 90 92,21,5.71,5.0,12.0,0.56,18,10.0,15.0,15.0,0.59
+hkir_221873,"Nyíregyháza, Mező utca",hkir_221857,"Nyíregyháza, konzervgyár",139,9,2 4 14 21 24 25 26 H32 H38,19,6.32,3.0,25.0,1.08,21,8.57,6.0,18.0,0.79
+hkir_221811,"Nyíregyháza, Nyár utca",hkir_221894,"Nyíregyháza, Pazonyi tér",136,10,5 7 14 27 44 55 90 92 901 902,22,5.45,6.0,11.0,0.6,15,12.0,15.0,15.0,0.33
+hkir_221935,"Nyíregyháza, vasútállomás",hkir_221895,"Nyíregyháza, Petőfi tér",130,7,12 14 20 25 900 901 902,18,6.67,7.0,16.0,0.59,21,8.57,8.0,20.0,0.67
+hkir_221976,"Nyíregyháza, Szabolcs utca",hkir_221961,"Nyíregyháza, Országzászló tér",127,13,3 7 21 22 24 30 44 45 900 H30 H31 H35 H38,19,6.32,4.0,11.0,0.7,13,13.85,8.0,43.0,1.05
+hkir_222612,"Nyíregyháza, Szarvas utca 124.",hkir_221922,"Nyíregyháza, Szarvas utca 76.",127,9,3 12 24 25 30 H30 H31 H35 H38,20,6.0,3.0,17.0,1.05,20,9.0,8.0,20.0,0.64
+hkir_221922,"Nyíregyháza, Szarvas utca 76.",hkir_221784,"Nyíregyháza, Kígyó utca",127,9,3 12 24 25 30 H30 H31 H35 H38,20,6.0,3.0,17.0,1.05,20,9.0,8.0,20.0,0.64
+hkir_221784,"Nyíregyháza, Kígyó utca",hkir_221922,"Nyíregyháza, Szarvas utca 76.",125,9,3 12 24 26 30 H30 H31 H35 H38,18,6.67,5.0,18.0,0.78,19,9.47,5.0,20.0,0.64
+hkir_221937,"Nyíregyháza, Városi Stadion",hkir_221916,"Nyíregyháza, Stadion utca",125,5,8 13 24 94 H38,21,5.71,5.0,11.0,0.57,18,10.0,5.0,20.0,0.73
+hkir_221982,"Nyíregyháza, Toldi utca (autóbusz-állomás)",hkir_221935,"Nyíregyháza, vasútállomás",125,6,7 8 20 44 900 901,19,6.32,6.0,11.0,0.48,18,10.0,10.0,20.0,0.55
+hkir_221852,"Nyíregyháza, Kelet Áruház",hkir_221961,"Nyíregyháza, Országzászló tér",123,4,8 10 90 H40,21,5.71,7.0,12.0,0.61,20,9.0,10.0,13.0,0.32
+hkir_221916,"Nyíregyháza, Stadion utca",hkir_221937,"Nyíregyháza, Városi Stadion",122,6,8 13 24 94 900 H38,17,7.06,5.5,16.0,0.82,18,10.0,12.0,15.0,0.53
+hkir_221937,"Nyíregyháza, Városi Stadion",hkir_221748,"Nyíregyháza, Egyetem",122,6,8 13 24 94 900 H38,17,7.06,5.5,17.0,0.82,18,10.0,12.0,15.0,0.53
+hkir_221748,"Nyíregyháza, Egyetem",hkir_221914,"Nyíregyháza, Sóstói úti kórház",122,6,8 13 24 94 900 H38,17,7.06,5.5,17.0,0.82,18,10.0,12.0,15.0,0.53
+hkir_221976,"Nyíregyháza, Szabolcs utca",hkir_221731,"Nyíregyháza, Bessenyei tér",121,4,8 10 90 H40,19,6.32,5.0,17.0,0.7,20,9.0,13.0,15.0,0.72
+hkir_221823,"Nyíregyháza, Bujtos utca",hkir_221871,"Nyíregyháza, Megyei Bíróság",121,6,2 7 11 13 44 H32,22,5.45,5.0,14.0,0.83,15,12.0,5.0,26.0,0.84
+hkir_221731,"Nyíregyháza, Bessenyei tér",hkir_221835,"Nyíregyháza, Egyház utca",121,4,8 10 90 H40,19,6.32,5.0,17.0,0.71,20,9.0,13.0,15.0,0.72
+hkir_221738,"Nyíregyháza, Csaló köz",hkir_221971,"Nyíregyháza, Schmidt Mihály utca",114,7,5 12 27 55 90 92 94,21,5.71,5.0,13.0,0.69,15,12.0,10.0,20.0,0.65
+hkir_221971,"Nyíregyháza, Schmidt Mihály utca",hkir_221914,"Nyíregyháza, Sóstói úti kórház",114,7,5 12 27 55 90 92 94,21,5.71,5.0,13.0,0.69,15,12.0,10.0,20.0,0.65
+hkir_221916,"Nyíregyháza, Stadion utca",hkir_221746,"Nyíregyháza, Dohány utca",109,3,8 13 H38,16,7.5,7.0,12.0,0.5,18,10.0,5.0,20.0,0.73
+hkir_221930,"Nyíregyháza, TIGÁZ",hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",107,10,3 13 24 25 30 90 902 H30 H31 H38,16,7.5,3.0,17.0,0.93,15,12.0,12.0,18.0,0.33
+hkir_221746,"Nyíregyháza, Dohány utca",hkir_221916,"Nyíregyháza, Stadion utca",106,3,8 13 H38,15,8.0,9.5,17.0,0.85,18,10.0,12.0,15.0,0.53
+hkir_221860,"Nyíregyháza, Kossuth utca 9.",hkir_221746,"Nyíregyháza, Dohány utca",106,3,8 13 H38,15,8.0,9.5,17.0,0.83,18,10.0,12.0,15.0,0.53
+hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",hkir_221930,"Nyíregyháza, TIGÁZ",104,9,3 13 24 26 30 90 H30 H31 H38,14,8.57,5.0,22.0,0.94,15,12.0,10.0,30.0,0.82
+hkir_221859,"Nyíregyháza, kórház",hkir_221769,"Nyíregyháza, Inczédy sor",100,6,2 5 17 22 55 H32,17,7.06,6.5,18.0,0.63,15,12.0,15.0,20.0,0.58
+hkir_221810,"Nyíregyháza, Nagyvárad utca",hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",98,6,5 10 17 25 26 55,12,10.0,7.0,20.0,0.75,16,11.25,7.0,30.0,0.81
+hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",hkir_221810,"Nyíregyháza, Nagyvárad utca",94,6,5 10 17 25 55 902,15,8.0,7.5,15.0,0.53,15,12.0,14.0,16.0,0.32
+hkir_221914,"Nyíregyháza, Sóstói úti kórház",hkir_221748,"Nyíregyháza, Egyetem",93,5,8 13 24 94 H38,15,8.0,5.5,16.0,0.61,12,15.0,5.0,25.0,0.71
+hkir_221748,"Nyíregyháza, Egyetem",hkir_221937,"Nyíregyháza, Városi Stadion",93,5,8 13 24 94 H38,15,8.0,5.5,16.0,0.61,12,15.0,5.0,25.0,0.71
+hkir_221752,"Nyíregyháza, Északi körút 25.",hkir_221753,"Nyíregyháza, Északi körút 4.",88,5,12 24 25 94 900,14,8.57,6.0,15.0,0.58,12,15.0,19.0,20.0,0.57
+hkir_221926,"Nyíregyháza, Széna tér",hkir_221752,"Nyíregyháza, Északi körút 25.",88,5,12 24 25 94 900,14,8.57,6.0,15.0,0.57,12,15.0,19.0,20.0,0.57
+hkir_221857,"Nyíregyháza, konzervgyár",hkir_221815,"Nyíregyháza, autóbusz-állomás",86,6,1 2 4 24 H32 H38,13,9.23,6.5,25.0,0.92,15,12.0,13.0,18.0,0.33
+hkir_221983,"Nyíregyháza, Törzs utca",hkir_221888,"Nyíregyháza, Örökösföld",85,6,11 17 20 21 44 49,13,9.23,7.0,29.0,0.86,12,15.0,11.0,26.0,0.6
+hkir_221753,"Nyíregyháza, Északi körút 4.",hkir_221752,"Nyíregyháza, Északi körút 25.",85,5,12 24 25 26 94,13,9.23,9.0,20.0,0.64,12,15.0,16.0,20.0,0.46
+hkir_221815,"Nyíregyháza, autóbusz-állomás",hkir_221976,"Nyíregyháza, Szabolcs utca",85,10,3 22 24 30 45 90 H30 H31 H35 H38,15,8.0,5.0,10.0,0.57,7,25.71,12.5,50.0,0.71
+hkir_221968,"Nyíregyháza, Rozsnyó utca",hkir_221927,"Nyíregyháza, Szirom utca",84,10,12 17 19 27 29 49 900 901 902 H40,12,10.0,9.0,17.0,0.58,11,16.36,16.0,30.0,0.52
+hkir_221747,"Nyíregyháza, Dugonics utca",hkir_221968,"Nyíregyháza, Rozsnyó utca",84,10,12 17 19 27 29 49 900 901 902 H40,12,10.0,9.0,17.0,0.58,11,16.36,16.0,30.0,0.52
+hkir_221976,"Nyíregyháza, Szabolcs utca",hkir_221815,"Nyíregyháza, autóbusz-állomás",83,10,3 22 24 30 45 90 H30 H31 H35 H38,16,7.5,5.0,16.0,0.71,8,22.5,23.0,37.0,0.6
+hkir_221744,"Nyíregyháza, Derkovits Gy. utca 5.",hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",82,10,17 19 27 29 94 95 900 901 902 H40,13,9.23,10.0,24.0,0.79,11,16.36,14.0,30.0,0.57
+hkir_221817,"Nyíregyháza, Bethlen Gábor utca 67.",hkir_221744,"Nyíregyháza, Derkovits Gy. utca 5.",82,10,17 19 27 29 94 95 900 901 902 H40,13,9.23,9.5,24.0,0.79,11,16.36,14.0,30.0,0.57
+hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",81,6,11 17 19 20 49 51,14,8.57,7.0,16.0,0.65,12,15.0,15.0,23.0,0.39
+hkir_221821,"Nyíregyháza, Borbánya ABC",hkir_221986,"Nyíregyháza, Tünde utca",80,4,13 25 26 H32,13,9.23,7.0,26.0,0.81,12,15.0,12.0,21.0,0.32
+hkir_221822,"Nyíregyháza, Borbánya Iskola",hkir_221821,"Nyíregyháza, Borbánya ABC",80,4,13 25 26 H32,13,9.23,7.0,26.0,0.81,12,15.0,12.0,21.0,0.32
+hkir_221811,"Nyíregyháza, Nyár utca",hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",79,4,5 7 44 55,12,10.0,8.0,17.0,0.55,9,20.0,25.0,30.0,0.58
+hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",hkir_221811,"Nyíregyháza, Nyár utca",79,5,5 7 44 55 901,13,9.23,9.5,11.0,0.21,9,20.0,24.0,30.0,0.55
+hkir_221769,"Nyíregyháza, Inczédy sor",hkir_221823,"Nyíregyháza, Bujtos utca",79,4,2 5 55 H32,13,9.23,7.0,20.0,0.75,12,15.0,20.0,30.0,0.75
+hkir_221859,"Nyíregyháza, kórház",hkir_221810,"Nyíregyháza, Nagyvárad utca",76,4,5 10 17 55,10,12.0,17.0,20.0,0.65,12,15.0,7.0,30.0,0.7
+hkir_221895,"Nyíregyháza, Petőfi tér",hkir_221874,"Nyíregyháza, Mező utca 5.",76,4,14 20 25 902,11,10.91,10.0,20.0,0.61,12,15.0,5.0,30.0,0.8
+hkir_221835,"Nyíregyháza, Egyház utca",hkir_221826,"Nyíregyháza, Búza tér",76,3,1 12 H40,9,13.33,13.5,20.0,0.38,17,10.59,8.0,20.0,0.57
+hkir_221927,"Nyíregyháza, Szirom utca",hkir_221968,"Nyíregyháza, Rozsnyó utca",75,6,12 17 19 27 49 H40,13,9.23,9.0,20.0,0.54,8,22.5,26.0,40.0,0.48
+hkir_221968,"Nyíregyháza, Rozsnyó utca",hkir_221747,"Nyíregyháza, Dugonics utca",75,6,12 17 19 27 49 H40,13,9.23,9.0,20.0,0.54,8,22.5,26.0,40.0,0.48
+hkir_221868,"Nyíregyháza, Luther utca",hkir_221823,"Nyíregyháza, Bujtos utca",75,5,7 13 44 900 901,10,12.0,12.0,22.0,0.57,9,20.0,18.0,30.0,0.37
+hkir_221838,"Nyíregyháza, Fészek utca ABC",hkir_221927,"Nyíregyháza, Szirom utca",75,6,12 17 19 27 49 H40,13,9.23,9.0,20.0,0.53,8,22.5,26.0,40.0,0.48
+hkir_221935,"Nyíregyháza, vasútállomás",hkir_221727,"Nyíregyháza, Arany János utca",75,5,12 26 93 95 901,10,12.0,10.0,26.0,0.73,12,15.0,15.0,20.0,0.43
+hkir_221727,"Nyíregyháza, Arany János utca",hkir_221935,"Nyíregyháza, vasútállomás",74,4,12 25 93 95,11,10.91,9.5,24.0,0.75,12,15.0,17.0,20.0,0.49
+hkir_221826,"Nyíregyháza, Búza tér",hkir_221852,"Nyíregyháza, Kelet Áruház",73,3,1 12 H40,9,13.33,14.5,24.0,0.56,17,10.59,10.0,20.0,0.79
+hkir_221753,"Nyíregyháza, Északi körút 4.",hkir_221759,"Nyíregyháza, Ferenc körút",72,2,12 25,11,10.91,12.0,20.0,0.55,12,15.0,19.0,20.0,0.57
+hkir_221871,"Nyíregyháza, Megyei Bíróság",hkir_221961,"Nyíregyháza, Országzászló tér",72,7,7 20 22 44 45 900 901,13,9.23,8.5,18.0,0.53,6,30.0,47.0,47.0,0.5
+hkir_221873,"Nyíregyháza, Mező utca",hkir_221817,"Nyíregyháza, Bethlen Gábor utca 67.",72,7,17 19 27 49 92 94 H40,12,10.0,9.0,25.0,0.73,8,22.5,30.0,30.0,0.5
+hkir_221759,"Nyíregyháza, Ferenc körút",hkir_221894,"Nyíregyháza, Pazonyi tér",72,2,12 25,11,10.91,12.0,20.0,0.55,12,15.0,19.0,20.0,0.57
+hkir_221810,"Nyíregyháza, Nagyvárad utca",hkir_221859,"Nyíregyháza, kórház",70,4,5 10 17 55,11,10.91,9.0,15.0,0.33,12,15.0,8.0,30.0,0.61
+hkir_221759,"Nyíregyháza, Ferenc körút",hkir_221753,"Nyíregyháza, Északi körút 4.",69,3,12 25 26,9,13.33,13.0,23.0,0.56,12,15.0,17.0,20.0,0.49
+hkir_221815,"Nyíregyháza, autóbusz-állomás",hkir_221874,"Nyíregyháza, Mező utca 5.",69,5,2 4 24 H32 H38,10,12.0,10.0,20.0,0.71,9,20.0,17.0,30.0,0.36
+hkir_221933,"Nyíregyháza, Újház sor",hkir_221795,"Nyíregyháza, Legyező utca 65.",69,7,17 19 27 29 900 901 902,11,10.91,10.0,21.0,0.7,9,20.0,19.0,30.0,0.28
+hkir_221894,"Nyíregyháza, Pazonyi tér",hkir_221759,"Nyíregyháza, Ferenc körút",69,3,12 25 26,10,12.0,13.0,22.0,0.58,12,15.0,18.0,20.0,0.53
+hkir_221795,"Nyíregyháza, Legyező utca 65.",hkir_221925,"Nyíregyháza, Szélsőbokori út",69,7,17 19 27 29 900 901 902,11,10.91,10.0,21.0,0.7,9,20.0,19.0,30.0,0.28
+hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",hkir_221744,"Nyíregyháza, Derkovits Gy. utca 5.",68,6,17 19 27 94 95 H40,14,8.57,9.0,18.0,0.55,8,22.5,26.0,30.0,0.44
+hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",hkir_221901,"Nyíregyháza, rendelőintézet",68,8,10 17 19 20 93 95 900 901,9,13.33,6.5,37.0,0.93,9,20.0,16.0,39.0,0.73
+hkir_221963,"Nyíregyháza, Pipacs utca",hkir_221813,"Nyíregyháza, Alma utca iskola",67,4,13 22 25 26,11,10.91,11.5,22.0,0.72,9,20.0,20.0,30.0,0.37
+hkir_221722,"Nyíregyháza, Alma utca ABC",hkir_221963,"Nyíregyháza, Pipacs utca",67,4,13 22 25 26,11,10.91,11.5,22.0,0.72,9,20.0,20.0,30.0,0.37
+hkir_221721,"Nyíregyháza, Alma utca",hkir_221722,"Nyíregyháza, Alma utca ABC",67,4,13 22 25 26,11,10.91,11.5,22.0,0.72,9,20.0,20.0,30.0,0.37
+hkir_221784,"Nyíregyháza, Kígyó utca",hkir_221727,"Nyíregyháza, Arany János utca",66,2,12 25,9,13.33,14.0,25.0,0.57,12,15.0,17.0,20.0,0.49
+hkir_221993,"Nyíregyháza, Zimony utca",hkir_221853,"Nyíregyháza, Kéményseprő utca",66,5,2 22 25 902 H32,11,10.91,9.0,32.0,0.77,9,20.0,25.0,30.0,0.58
+hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",hkir_222612,"Nyíregyháza, Szarvas utca 124.",65,7,3 24 25 30 H30 H31 H38,11,10.91,10.0,19.0,0.7,9,20.0,23.0,31.0,0.55
+hkir_221935,"Nyíregyháza, vasútállomás",hkir_221815,"Nyíregyháza, autóbusz-állomás",65,5,25 29 90 93 95,9,13.33,4.5,20.0,0.88,6,30.0,29.0,31.0,0.03
+hkir_221732,"Nyíregyháza, Bethlen Gábor utca 58.",hkir_221987,"Nyíregyháza, Új utca",65,2,1 12,8,15.0,16.0,24.0,0.43,15,12.0,15.0,20.0,0.47
+hkir_221987,"Nyíregyháza, Új utca",hkir_221835,"Nyíregyháza, Egyház utca",65,2,1 12,8,15.0,17.0,23.0,0.42,15,12.0,15.0,20.0,0.47
+hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",hkir_221747,"Nyíregyháza, Dugonics utca",65,7,17 27 29 900 901 902 H40,10,12.0,10.0,25.0,0.57,10,18.0,14.0,42.0,0.65
+hkir_221984,"Nyíregyháza, Tujafa utca",hkir_221881,"Nyíregyháza, Naspolya utca",64,4,4 44 45 49,8,15.0,10.0,25.0,0.52,6,30.0,38.0,38.0,0.25
+hkir_221727,"Nyíregyháza, Arany János utca",hkir_221784,"Nyíregyháza, Kígyó utca",64,2,12 26,8,15.0,18.0,26.0,0.52,12,15.0,14.0,20.0,0.4
+hkir_221978,"Nyíregyháza, Szarkaláb utca",hkir_221750,"Nyíregyháza, Élet utca",64,4,4 44 45 49,8,15.0,10.0,25.0,0.51,6,30.0,38.0,38.0,0.25
+hkir_221750,"Nyíregyháza, Élet utca",hkir_221887,"Nyíregyháza, orosi elágazás",64,4,4 44 45 49,8,15.0,10.0,25.0,0.51,6,30.0,38.0,38.0,0.25
+hkir_221881,"Nyíregyháza, Naspolya utca",hkir_221978,"Nyíregyháza, Szarkaláb utca",64,4,4 44 45 49,8,15.0,10.0,25.0,0.52,6,30.0,38.0,38.0,0.25
+hkir_221840,"Nyíregyháza, Gomba utca",hkir_221984,"Nyíregyháza, Tujafa utca",64,4,4 44 45 49,8,15.0,10.0,25.0,0.53,6,30.0,38.0,38.0,0.25
+hkir_221827,"Nyíregyháza, Család utca, hőközpont",hkir_221910,"Nyíregyháza, Semmelweis utca",63,5,11 17 20 21 97,10,12.0,9.0,22.0,0.55,9,20.0,20.0,29.0,0.37
+hkir_221853,"Nyíregyháza, Kéményseprő utca",hkir_221993,"Nyíregyháza, Zimony utca",63,5,2 22 25 26 H32,10,12.0,10.0,20.0,0.43,9,20.0,20.0,21.0,0.04
+hkir_221852,"Nyíregyháza, Kelet Áruház",hkir_221987,"Nyíregyháza, Új utca",63,2,1 12,7,17.14,20.0,25.0,0.3,15,12.0,17.0,20.0,0.65
+hkir_221866,"Nyíregyháza, Lujza utca",hkir_221853,"Nyíregyháza, Kéményseprő utca",63,5,2 22 25 26 H32,11,10.91,10.0,20.0,0.41,9,20.0,20.0,21.0,0.04
+hkir_221750,"Nyíregyháza, Élet utca",hkir_221978,"Nyíregyháza, Szarkaláb utca",63,4,4 44 45 49,11,10.91,10.0,29.0,0.6,6,30.0,20.0,40.0,0.35
+hkir_221744,"Nyíregyháza, Derkovits Gy. utca 5.",hkir_221874,"Nyíregyháza, Mező utca 5.",63,5,17 19 27 94 H40,13,9.23,9.5,20.0,0.53,8,22.5,26.0,30.0,0.44
+hkir_221978,"Nyíregyháza, Szarkaláb utca",hkir_221881,"Nyíregyháza, Naspolya utca",63,4,4 44 45 49,11,10.91,10.0,27.0,0.57,6,30.0,20.0,40.0,0.35
+hkir_221984,"Nyíregyháza, Tujafa utca",hkir_221840,"Nyíregyháza, Gomba utca",63,4,4 44 45 49,10,12.0,10.0,19.0,0.45,6,30.0,20.0,40.0,0.35
+hkir_221987,"Nyíregyháza, Új utca",hkir_221857,"Nyíregyháza, konzervgyár",63,2,1 12,8,15.0,20.0,25.0,0.38,15,12.0,17.0,20.0,0.58
+hkir_221922,"Nyíregyháza, Szarvas utca 76.",hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",63,7,3 24 26 30 H30 H31 H38,9,13.33,8.0,30.0,0.78,9,20.0,10.0,40.0,0.74
+hkir_221769,"Nyíregyháza, Inczédy sor",hkir_221859,"Nyíregyháza, kórház",63,3,5 17 55,9,13.33,18.5,20.0,0.55,9,20.0,18.0,30.0,0.39
+hkir_221881,"Nyíregyháza, Naspolya utca",hkir_221984,"Nyíregyháza, Tujafa utca",63,4,4 44 45 49,10,12.0,10.0,18.0,0.44,6,30.0,20.0,40.0,0.35
+hkir_221887,"Nyíregyháza, orosi elágazás",hkir_221750,"Nyíregyháza, Élet utca",63,4,4 44 45 49,11,10.91,10.0,30.0,0.62,6,30.0,20.0,40.0,0.35
+hkir_221927,"Nyíregyháza, Szirom utca",hkir_221933,"Nyíregyháza, Újház sor",63,7,17 19 27 29 900 901 902,10,12.0,10.0,25.0,0.72,9,20.0,19.0,30.0,0.28
+hkir_221922,"Nyíregyháza, Szarvas utca 76.",hkir_221814,"Nyíregyháza, Almatároló",62,2,12 H35,9,13.33,17.5,27.0,0.72,10,18.0,20.0,20.0,0.35
+hkir_221921,"Nyíregyháza, Szarvas utca 13.",hkir_221784,"Nyíregyháza, Kígyó utca",61,7,3 24 30 H30 H31 H35 H38,10,12.0,9.0,16.0,0.49,7,25.71,12.5,50.0,0.71
+hkir_221921,"Nyíregyháza, Szarvas utca 13.",hkir_221961,"Nyíregyháza, Országzászló tér",61,7,3 24 30 H30 H31 H35 H38,11,10.91,6.0,17.0,0.65,8,22.5,23.0,37.0,0.63
+hkir_221784,"Nyíregyháza, Kígyó utca",hkir_221921,"Nyíregyháza, Szarvas utca 13.",61,7,3 24 30 H30 H31 H35 H38,11,10.91,6.0,17.0,0.65,8,22.5,23.0,37.0,0.63
+hkir_221811,"Nyíregyháza, Nyár utca",hkir_221940,"Nyíregyháza, Vay Ádám körút",61,5,14 27 51 90 92,9,13.33,16.0,24.0,0.57,9,20.0,20.0,30.0,0.37
+hkir_221901,"Nyíregyháza, rendelőintézet",hkir_221754,"Nyíregyháza, Egészségügyi Szakközépiskola",61,6,10 17 19 21 93 95,14,8.57,7.0,31.0,0.95,10,18.0,15.0,34.0,0.47
+hkir_221961,"Nyíregyháza, Országzászló tér",hkir_221921,"Nyíregyháza, Szarvas utca 13.",61,7,3 24 30 H30 H31 H35 H38,10,12.0,9.0,16.0,0.49,7,25.71,12.5,50.0,0.71
+hkir_221853,"Nyíregyháza, Kéményseprő utca",hkir_221866,"Nyíregyháza, Lujza utca",60,5,2 22 25 902 H32,9,13.33,11.0,32.0,0.75,9,20.0,25.0,30.0,0.58
+hkir_221741,"Nyíregyháza, Csemete utca",hkir_221833,"Nyíregyháza, Dunapack Zrt.",59,4,13 25 97 902,8,15.0,14.0,21.0,0.64,9,20.0,17.0,30.0,0.35
+hkir_221798,"Nyíregyháza, Lombkorona utca",hkir_221791,"Nyíregyháza, Lapály utca",59,4,13 25 97 902,8,15.0,14.0,21.0,0.65,9,20.0,17.0,30.0,0.35
+hkir_221720,"Nyíregyháza, Állatpark",hkir_221790,"Nyíregyháza, Krúdy Vigadó",59,3,8 55 900,9,13.33,9.5,28.0,0.67,9,20.0,26.0,30.0,0.61
+hkir_221791,"Nyíregyháza, Lapály utca",hkir_221741,"Nyíregyháza, Csemete utca",59,4,13 25 97 902,8,15.0,14.0,21.0,0.65,9,20.0,17.0,30.0,0.35
+hkir_221961,"Nyíregyháza, Országzászló tér",hkir_221868,"Nyíregyháza, Luther utca",59,5,7 21 44 45 900,7,17.14,13.0,19.0,0.39,6,30.0,17.0,43.0,0.46
+hkir_221914,"Nyíregyháza, Sóstói úti kórház",hkir_221720,"Nyíregyháza, Állatpark",59,3,8 55 900,9,13.33,9.0,27.0,0.65,9,20.0,25.0,30.0,0.58
+hkir_221790,"Nyíregyháza, Krúdy Vigadó",hkir_221913,"Nyíregyháza, Sóstógyógyfürdő",59,3,8 55 900,9,13.33,9.5,28.0,0.67,9,20.0,26.0,30.0,0.61
+hkir_221910,"Nyíregyháza, Semmelweis utca",hkir_221983,"Nyíregyháza, Törzs utca",59,4,11 17 20 21,9,13.33,8.5,20.0,0.48,9,20.0,20.0,29.0,0.37
+hkir_221888,"Nyíregyháza, Örökösföld",hkir_221983,"Nyíregyháza, Törzs utca",58,4,11 17 44 49,11,10.91,8.5,25.0,0.88,6,30.0,10.0,50.0,0.75
+hkir_221940,"Nyíregyháza, Vay Ádám körút",hkir_221811,"Nyíregyháza, Nyár utca",57,5,14 27 90 92 902,9,13.33,7.5,32.0,0.82,6,30.0,30.0,30.0,0.0
+hkir_221791,"Nyíregyháza, Lapály utca",hkir_221798,"Nyíregyháza, Lombkorona utca",57,3,13 26 97,8,15.0,12.0,29.0,0.64,9,20.0,20.0,30.0,0.37
+hkir_221741,"Nyíregyháza, Csemete utca",hkir_221791,"Nyíregyháza, Lapály utca",57,3,13 26 97,7,17.14,11.0,24.0,0.65,9,20.0,20.0,30.0,0.37
+hkir_221833,"Nyíregyháza, Dunapack Zrt.",hkir_221741,"Nyíregyháza, Csemete utca",57,3,13 26 97,7,17.14,10.5,24.0,0.63,9,20.0,20.0,30.0,0.37
+hkir_221986,"Nyíregyháza, Tünde utca",hkir_221821,"Nyíregyháza, Borbánya ABC",55,4,2 25 902 H32,7,17.14,18.5,32.0,0.54,9,20.0,25.0,30.0,0.58
+hkir_221816,"Nyíregyháza, Berenát utca",hkir_221832,"Nyíregyháza, Csónak utca",55,4,5 14 55 900,8,15.0,15.0,20.0,0.38,9,20.0,16.0,30.0,0.35
+hkir_221760,"Nyíregyháza, Fészek utca",hkir_221838,"Nyíregyháza, Fészek utca ABC",55,5,12 17 27 49 H40,9,13.33,7.5,37.0,0.87,5,36.0,36.0,60.0,0.49
+hkir_221832,"Nyíregyháza, Csónak utca",hkir_221941,"Nyíregyháza, Vénusz utca",55,4,5 14 55 900,8,15.0,15.0,20.0,0.38,9,20.0,16.0,30.0,0.35
+hkir_221821,"Nyíregyháza, Borbánya ABC",hkir_221822,"Nyíregyháza, Borbánya Iskola",55,4,2 25 902 H32,7,17.14,18.5,32.0,0.54,9,20.0,25.0,30.0,0.58
+hkir_221964,"Nyíregyháza, Pitypang utca",hkir_221813,"Nyíregyháza, Alma utca iskola",54,5,2 22 25 902 H32,7,17.14,11.5,29.0,0.49,9,20.0,16.0,35.0,0.56
+hkir_221964,"Nyíregyháza, Pitypang utca",hkir_221822,"Nyíregyháza, Borbánya Iskola",54,2,13 26,8,15.0,17.0,31.0,0.65,9,20.0,21.0,30.0,0.46
+hkir_221798,"Nyíregyháza, Lombkorona utca",hkir_221721,"Nyíregyháza, Alma utca",54,2,13 26,7,17.14,19.0,29.0,0.51,9,20.0,20.0,30.0,0.37
+hkir_221891,"Nyíregyháza, Palánta utca",hkir_221847,"Nyíregyháza, ipartelepi elágazás",54,8,3 13 24 30 90 H30 H31 H38,9,13.33,15.0,19.0,0.5,6,30.0,23.0,37.0,0.24
+hkir_221813,"Nyíregyháza, Alma utca iskola",hkir_221964,"Nyíregyháza, Pitypang utca",54,2,13 26,8,15.0,16.0,31.0,0.63,9,20.0,20.0,30.0,0.43
+hkir_221822,"Nyíregyháza, Borbánya Iskola",hkir_221964,"Nyíregyháza, Pitypang utca",54,5,2 22 25 902 H32,7,17.14,11.5,29.0,0.49,9,20.0,16.0,35.0,0.56
+hkir_221847,"Nyíregyháza, ipartelepi elágazás",hkir_221930,"Nyíregyháza, TIGÁZ",54,8,3 13 24 30 90 H30 H31 H38,9,13.33,15.0,19.0,0.53,6,30.0,23.0,37.0,0.24
+hkir_221833,"Nyíregyháza, Dunapack Zrt.",hkir_221930,"Nyíregyháza, TIGÁZ",53,3,13 25 902,7,17.14,14.0,31.0,0.78,9,20.0,17.0,30.0,0.35
+hkir_221866,"Nyíregyháza, Lujza utca",hkir_221986,"Nyíregyháza, Tünde utca",53,4,2 25 902 H32,7,17.14,18.5,32.0,0.54,9,20.0,25.0,30.0,0.58
+hkir_221847,"Nyíregyháza, ipartelepi elágazás",hkir_221891,"Nyíregyháza, Palánta utca",52,8,3 13 24 30 90 H30 H31 H38,8,15.0,9.0,23.0,0.79,6,30.0,10.0,50.0,0.75
+hkir_221826,"Nyíregyháza, Búza tér",hkir_221926,"Nyíregyháza, Széna tér",52,2,12 900,6,20.0,17.0,20.0,0.18,9,20.0,20.0,20.0,0.0
+hkir_221930,"Nyíregyháza, TIGÁZ",hkir_221847,"Nyíregyháza, ipartelepi elágazás",52,8,3 13 24 30 90 H30 H31 H38,8,15.0,9.0,22.0,0.78,6,30.0,10.0,50.0,0.75
+hkir_221930,"Nyíregyháza, TIGÁZ",hkir_221833,"Nyíregyháza, Dunapack Zrt.",52,2,13 26,5,24.0,13.0,46.0,0.87,9,20.0,20.0,30.0,0.37
+hkir_221831,"Nyíregyháza, Csillagvirág utca",hkir_221755,"Nyíregyháza, Fábián Zoltán utca",51,3,7 14 900,8,15.0,11.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221793,"Nyíregyháza, Leffler Sámuel utca",hkir_221738,"Nyíregyháza, Csaló köz",51,3,7 14 900,9,13.33,13.0,20.0,0.32,6,30.0,30.0,30.0,0.0
+hkir_221787,"Nyíregyháza, Korányi Frigyes utcai elágazás",hkir_221831,"Nyíregyháza, Csillagvirág utca",51,3,7 14 900,8,15.0,11.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221755,"Nyíregyháza, Fábián Zoltán utca",hkir_221793,"Nyíregyháza, Leffler Sámuel utca",51,3,7 14 900,8,15.0,11.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",hkir_221856,"Nyíregyháza, Kodály Zoltán Általános Iskola",51,4,17 19 21 49,6,20.0,22.0,30.0,0.66,9,20.0,18.0,30.0,0.37
+hkir_221747,"Nyíregyháza, Dugonics utca",hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",51,3,17 27 H40,12,10.0,10.0,20.0,0.47,6,30.0,30.0,46.0,0.35
+hkir_221929,"Nyíregyháza, Tesco (körforgalom)",hkir_221818,"Nyíregyháza, Bevásárlóközpontok",50,5,25 44 900 901 902,6,20.0,19.0,48.0,0.81,6,30.0,19.0,41.0,0.39
+hkir_221818,"Nyíregyháza, Bevásárlóközpontok",hkir_221888,"Nyíregyháza, Örökösföld",50,5,25 44 900 901 902,6,20.0,19.0,48.0,0.81,6,30.0,19.0,41.0,0.39
+hkir_221960,"Nyíregyháza, Orosi iskola",hkir_221887,"Nyíregyháza, orosi elágazás",50,3,4 44 49,8,15.0,20.0,30.0,0.58,6,30.0,20.0,40.0,0.35
+hkir_221956,"Nyíregyháza, Oros, Takarék köz",hkir_221952,"Nyíregyháza, Oros, ABC",50,3,4 44 49,7,17.14,15.0,30.0,0.64,6,30.0,20.0,40.0,0.35
+hkir_221952,"Nyíregyháza, Oros, ABC",hkir_221960,"Nyíregyháza, Orosi iskola",50,3,4 44 49,7,17.14,15.0,30.0,0.64,6,30.0,20.0,40.0,0.35
+hkir_221738,"Nyíregyháza, Csaló köz",hkir_221793,"Nyíregyháza, Leffler Sámuel utca",49,2,7 14,7,17.14,10.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221793,"Nyíregyháza, Leffler Sámuel utca",hkir_221755,"Nyíregyháza, Fábián Zoltán utca",49,2,7 14,7,17.14,10.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221755,"Nyíregyháza, Fábián Zoltán utca",hkir_221831,"Nyíregyháza, Csillagvirág utca",49,2,7 14,7,17.14,10.0,20.0,0.35,6,30.0,30.0,30.0,0.0
+hkir_221818,"Nyíregyháza, Bevásárlóközpontok",hkir_221929,"Nyíregyháza, Tesco (körforgalom)",48,4,25 26 44 51,8,15.0,8.0,40.0,0.92,9,20.0,18.0,38.0,0.74
+hkir_221929,"Nyíregyháza, Tesco (körforgalom)",hkir_221779,"Nyíregyháza, Jósavárosi templom",48,4,25 26 44 51,8,15.0,8.0,40.0,0.91,9,20.0,18.0,38.0,0.74
+hkir_221888,"Nyíregyháza, Örökösföld",hkir_221818,"Nyíregyháza, Bevásárlóközpontok",48,4,25 26 44 51,8,15.0,8.0,40.0,0.92,9,20.0,18.0,38.0,0.74
+hkir_221863,"Nyíregyháza, Lakatos utca",hkir_221822,"Nyíregyháza, Borbánya Iskola",47,4,2 22 25 H32,9,13.33,11.0,19.0,0.54,6,30.0,13.0,47.0,0.63
+hkir_221828,"Nyíregyháza, Csárda utca",hkir_221863,"Nyíregyháza, Lakatos utca",47,4,2 22 25 H32,9,13.33,11.0,19.0,0.54,6,30.0,13.0,47.0,0.63
+hkir_221749,"Nyíregyháza, Eissmann",hkir_221875,"Nyíregyháza, Michelin",46,5,12 49 94 95 H40,9,13.33,10.5,26.0,0.71,0,,,,
+hkir_221823,"Nyíregyháza, Bujtos utca",hkir_221769,"Nyíregyháza, Inczédy sor",46,2,5 55,7,17.14,20.0,20.0,0.1,6,30.0,30.0,30.0,0.0
+hkir_221864,"Nyíregyháza, Lejtő utca",hkir_221891,"Nyíregyháza, Palánta utca",46,7,3 30 90 97 H30 H31 H38,8,15.0,12.0,25.0,0.5,6,30.0,29.0,37.0,0.15
+hkir_221980,"Nyíregyháza, Szegfű utca (PLAZA)",hkir_221827,"Nyíregyháza, Család utca, hőközpont",44,4,11 20 49 51,8,15.0,10.0,20.0,0.53,6,30.0,22.0,38.0,0.28
+hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",hkir_221980,"Nyíregyháza, Szegfű utca (PLAZA)",44,4,11 20 49 51,8,15.0,10.0,20.0,0.53,6,30.0,22.0,38.0,0.28
+hkir_221986,"Nyíregyháza, Tünde utca",hkir_221866,"Nyíregyháza, Lujza utca",43,3,25 26 H32,7,17.14,15.0,29.0,0.59,6,30.0,21.0,39.0,0.31
+hkir_221859,"Nyíregyháza, kórház",hkir_221993,"Nyíregyháza, Zimony utca",42,3,2 22 H32,7,17.14,14.0,33.0,0.62,6,30.0,30.0,30.0,0.0
+hkir_221869,"Nyíregyháza, Luther-ház",hkir_221859,"Nyíregyháza, kórház",42,3,2 22 H32,7,17.14,14.0,33.0,0.62,6,30.0,30.0,30.0,0.0
+hkir_221901,"Nyíregyháza, rendelőintézet",hkir_221871,"Nyíregyháza, Megyei Bíróság",42,6,20 45 93 95 900 901,7,17.14,11.5,40.0,0.9,3,60.0,60.0,60.0,0.0
+hkir_221993,"Nyíregyháza, Zimony utca",hkir_221859,"Nyíregyháza, kórház",41,3,2 22 H32,7,17.14,16.5,30.0,0.4,6,30.0,20.0,40.0,0.35
+hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",hkir_221736,"Nyíregyháza, Continental",41,6,12 19 49 94 95 H40,4,30.0,10.0,25.0,0.82,3,60.0,60.0,72.0,0.2
+hkir_221815,"Nyíregyháza, autóbusz-állomás",hkir_221817,"Nyíregyháza, Bethlen Gábor utca 67.",40,4,29 93 95 H40,5,24.0,16.0,26.0,0.5,3,60.0,60.0,60.0,0.0
+hkir_221722,"Nyíregyháza, Alma utca ABC",hkir_221721,"Nyíregyháza, Alma utca",40,5,2 22 25 902 H32,6,20.0,21.0,30.0,0.44,6,30.0,44.0,44.0,0.42
+hkir_221875,"Nyíregyháza, Michelin",hkir_221749,"Nyíregyháza, Eissmann",39,4,12 49 94 95,10,12.0,7.0,20.0,0.86,0,,,,
+hkir_221814,"Nyíregyháza, Almatároló",hkir_221805,"Nyíregyháza, MÁV-bérház",38,3,10 90 902,4,30.0,25.0,30.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",hkir_221814,"Nyíregyháza, Almatároló",38,3,10 90 902,4,30.0,25.0,30.0,0.16,6,30.0,30.0,30.0,0.0
+hkir_221963,"Nyíregyháza, Pipacs utca",hkir_221722,"Nyíregyháza, Alma utca ABC",38,4,2 22 25 902,6,20.0,21.0,30.0,0.44,6,30.0,16.0,44.0,0.5
+hkir_221960,"Nyíregyháza, Orosi iskola",hkir_221952,"Nyíregyháza, Oros, ABC",38,3,4 44 45,4,30.0,13.0,40.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221805,"Nyíregyháza, MÁV-bérház",hkir_221767,"Nyíregyháza, Huszár sor",38,3,10 90 902,4,30.0,25.0,30.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221952,"Nyíregyháza, Oros, ABC",hkir_221956,"Nyíregyháza, Oros, Takarék köz",38,3,4 44 45,4,30.0,13.0,40.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221814,"Nyíregyháza, Almatároló",hkir_221877,"Nyíregyháza, Móricz Zsigmond utca",38,2,10 90,6,20.0,15.0,20.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221887,"Nyíregyháza, orosi elágazás",hkir_221960,"Nyíregyháza, Orosi iskola",38,3,4 44 45,3,40.0,12.5,13.0,0.04,3,60.0,60.0,60.0,0.0
+hkir_221813,"Nyíregyháza, Alma utca iskola",hkir_221963,"Nyíregyháza, Pipacs utca",38,4,2 22 25 902,5,24.0,25.0,30.0,0.34,6,30.0,16.0,44.0,0.5
+hkir_221805,"Nyíregyháza, MÁV-bérház",hkir_221814,"Nyíregyháza, Almatároló",38,2,10 90,6,20.0,15.0,20.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221767,"Nyíregyháza, Huszár sor",hkir_221935,"Nyíregyháza, vasútállomás",38,3,10 90 902,4,30.0,25.0,30.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221767,"Nyíregyháza, Huszár sor",hkir_221805,"Nyíregyháza, MÁV-bérház",38,2,10 90,6,20.0,15.0,20.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221935,"Nyíregyháza, vasútállomás",hkir_221767,"Nyíregyháza, Huszár sor",38,2,10 90,6,20.0,15.0,20.0,0.15,6,30.0,30.0,30.0,0.0
+hkir_221752,"Nyíregyháza, Északi körút 25.",hkir_221873,"Nyíregyháza, Mező utca",37,4,24 25 26 94,7,17.14,13.0,31.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221901,"Nyíregyháza, rendelőintézet",hkir_221915,"Nyíregyháza, Sport utca",37,2,4 45,5,24.0,22.5,33.0,0.38,3,60.0,60.0,60.0,0.0
+hkir_221915,"Nyíregyháza, Sport utca",hkir_221901,"Nyíregyháza, rendelőintézet",37,2,4 45,6,20.0,10.0,30.0,0.5,3,60.0,60.0,60.0,0.0
+hkir_221915,"Nyíregyháza, Sport utca",hkir_221840,"Nyíregyháza, Gomba utca",37,2,4 45,5,24.0,22.5,33.0,0.38,3,60.0,60.0,60.0,0.0
+hkir_221840,"Nyíregyháza, Gomba utca",hkir_221915,"Nyíregyháza, Sport utca",37,2,4 45,6,20.0,10.0,30.0,0.5,3,60.0,60.0,60.0,0.0
+hkir_221925,"Nyíregyháza, Szélsőbokori út",hkir_221751,"Nyíregyháza, Esélycentrum",36,3,17 27 29,7,17.14,10.0,32.0,0.84,6,30.0,17.0,43.0,0.46
+hkir_221751,"Nyíregyháza, Esélycentrum",hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",36,3,17 27 29,7,17.14,10.0,32.0,0.84,6,30.0,43.0,43.0,0.39
+hkir_221874,"Nyíregyháza, Mező utca 5.",hkir_221926,"Nyíregyháza, Széna tér",36,3,24 25 94,7,17.14,16.5,21.0,0.44,3,60.0,60.0,60.0,0.0
+hkir_221736,"Nyíregyháza, Continental",hkir_221749,"Nyíregyháza, Eissmann",36,5,12 49 94 95 H40,7,17.14,15.5,35.0,0.8,0,,,,
+hkir_221736,"Nyíregyháza, Continental",hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",36,5,12 19 49 94 95,5,24.0,13.5,35.0,0.9,3,60.0,60.0,74.0,0.23
+hkir_221995,"Nyíregyháza, Zsuzsanna utca",hkir_221768,"Nyíregyháza, Idősek otthona",35,2,5 14,5,24.0,19.5,31.0,0.35,6,30.0,14.0,46.0,0.58
+hkir_221809,"Nyíregyháza, Muskotály utca",hkir_221975,"Nyíregyháza, Sóstóhegyi iskola",35,2,5 14,5,24.0,18.0,34.0,0.37,6,30.0,17.0,43.0,0.46
+hkir_221973,"Nyíregyháza, Sóstóhegy, vasútállomás bejárati út",hkir_221776,"Nyíregyháza, János-hegy lakópark",35,2,5 14,5,24.0,19.5,31.0,0.35,6,30.0,14.0,46.0,0.58
+hkir_221756,"Nyíregyháza, Fácán utca",hkir_221728,"Nyíregyháza, Aranykalász sor",35,2,5 14,4,30.0,16.0,20.0,0.15,6,30.0,17.0,43.0,0.46
+hkir_221776,"Nyíregyháza, János-hegy lakópark",hkir_221995,"Nyíregyháza, Zsuzsanna utca",35,2,5 14,5,24.0,19.5,31.0,0.35,6,30.0,14.0,46.0,0.58
+hkir_221975,"Nyíregyháza, Sóstóhegyi iskola",hkir_221973,"Nyíregyháza, Sóstóhegy, vasútállomás bejárati út",35,2,5 14,5,24.0,18.0,34.0,0.37,6,30.0,17.0,43.0,0.46
+hkir_221871,"Nyíregyháza, Megyei Bíróság",hkir_221869,"Nyíregyháza, Luther-ház",35,2,2 H32,5,24.0,20.0,35.0,0.45,6,30.0,30.0,30.0,0.0
+hkir_221768,"Nyíregyháza, Idősek otthona",hkir_221816,"Nyíregyháza, Berenát utca",35,2,5 14,5,24.0,19.5,31.0,0.35,6,30.0,14.0,46.0,0.58
+hkir_221728,"Nyíregyháza, Aranykalász sor",hkir_221809,"Nyíregyháza, Muskotály utca",35,2,5 14,4,30.0,16.0,20.0,0.15,6,30.0,17.0,43.0,0.46
+hkir_221891,"Nyíregyháza, Palánta utca",hkir_221864,"Nyíregyháza, Lejtő utca",34,6,30 90 97 H30 H31 H38,5,24.0,18.5,24.0,0.34,4,45.0,50.0,60.0,0.54
+hkir_221954,"Nyíregyháza, Oros, Magyar utca 61.",hkir_221956,"Nyíregyháza, Oros, Takarék köz",34,3,4 45 49,5,24.0,20.0,25.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221957,"Nyíregyháza, Oros, temető",hkir_221954,"Nyíregyháza, Oros, Magyar utca 61.",34,3,4 45 49,5,24.0,20.0,25.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221827,"Nyíregyháza, Család utca, hőközpont",hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",33,3,11 21 49,7,17.14,16.0,27.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221981,"Nyíregyháza, Tégla utca",hkir_221806,"Nyíregyháza, Meggyfa utca",32,3,3 13 24,6,20.0,17.0,30.0,0.47,4,45.0,40.0,80.0,0.35
+hkir_221954,"Nyíregyháza, Oros, Magyar utca 61.",hkir_221957,"Nyíregyháza, Oros, temető",32,2,4 45,6,20.0,21.0,36.0,0.4,3,60.0,60.0,60.0,0.0
+hkir_221941,"Nyíregyháza, Vénusz utca",hkir_221914,"Nyíregyháza, Sóstói úti kórház",32,2,5 55,5,24.0,17.5,35.0,0.39,6,30.0,30.0,30.0,0.0
+hkir_221761,"Nyíregyháza, Fillér utca",hkir_221855,"Nyíregyháza, Kistelekiszőlő",32,3,3 13 24,6,20.0,16.0,30.0,0.46,4,45.0,40.0,80.0,0.35
+hkir_221956,"Nyíregyháza, Oros, Takarék köz",hkir_221954,"Nyíregyháza, Oros, Magyar utca 61.",32,2,4 45,6,20.0,21.0,36.0,0.4,3,60.0,60.0,60.0,0.0
+hkir_221868,"Nyíregyháza, Luther utca",hkir_221901,"Nyíregyháza, rendelőintézet",32,4,21 45 93 95,5,24.0,9.5,13.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221891,"Nyíregyháza, Palánta utca",hkir_221761,"Nyíregyháza, Fillér utca",32,3,3 13 24,6,20.0,16.0,30.0,0.46,4,45.0,40.0,80.0,0.35
+hkir_221855,"Nyíregyháza, Kistelekiszőlő",hkir_221981,"Nyíregyháza, Tégla utca",32,3,3 13 24,6,20.0,17.0,30.0,0.47,4,45.0,40.0,80.0,0.35
+hkir_221906,"Nyíregyháza, Rozstelek utca",hkir_221985,"Nyíregyháza, Tulipán utca",32,5,3 30 H30 H31 H38,8,15.0,14.0,37.0,0.66,2,90.0,54.0,54.0,
+hkir_221733,"Nyíregyháza, Bottyán János utca",hkir_221844,"Nyíregyháza, Huszár telep",31,4,12 19 49 95,3,40.0,12.5,24.0,0.92,3,60.0,60.0,72.0,0.2
+hkir_221983,"Nyíregyháza, Törzs utca",hkir_221910,"Nyíregyháza, Semmelweis utca",31,2,11 17,7,17.14,19.0,27.0,0.69,3,60.0,60.0,60.0,0.0
+hkir_221969,"Nyíregyháza, Rozsrét autóbusz-forduló",hkir_221854,"Nyíregyháza, Kerülő utca",29,5,3 30 H30 H35 H38,6,20.0,24.0,37.0,0.56,3,60.0,60.0,66.0,0.1
+hkir_221906,"Nyíregyháza, Rozstelek utca",hkir_221758,"Nyíregyháza, Fenyő utca 43.",29,5,3 30 H30 H35 H38,5,24.0,19.0,26.0,0.41,3,60.0,60.0,64.0,0.07
+hkir_222621,"Nyíregyháza, Mitró György utca",hkir_221842,"Nyíregyháza, Hajlás utca",29,5,3 30 H30 H35 H38,6,20.0,24.0,37.0,0.56,2,90.0,54.0,54.0,
+hkir_221854,"Nyíregyháza, Kerülő utca",hkir_222621,"Nyíregyháza, Mitró György utca",29,5,3 30 H30 H35 H38,6,20.0,24.0,37.0,0.56,3,60.0,60.0,66.0,0.1
+hkir_221844,"Nyíregyháza, Huszár telep",hkir_221733,"Nyíregyháza, Bottyán János utca",29,4,12 19 49 95,3,40.0,33.5,40.0,0.19,3,60.0,60.0,74.0,0.23
+hkir_221758,"Nyíregyháza, Fenyő utca 43.",hkir_221969,"Nyíregyháza, Rozsrét autóbusz-forduló",29,5,3 30 H30 H35 H38,5,24.0,19.0,26.0,0.41,3,60.0,60.0,64.0,0.07
+hkir_222706,"Nyíregyháza, Árbóc utca",hkir_221760,"Nyíregyháza, Fészek utca",28,2,17 27,6,20.0,12.0,37.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_222704,"Nyíregyháza, Játék utca",hkir_222706,"Nyíregyháza, Árbóc utca",28,2,17 27,6,20.0,12.0,37.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221756,"Nyíregyháza, Fácán utca",hkir_221808,"Nyíregyháza, Mogyoró utca",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221779,"Nyíregyháza, Jósavárosi templom",hkir_221929,"Nyíregyháza, Tesco (körforgalom)",28,4,44 900 901 902,2,60.0,79.0,79.0,,3,60.0,60.0,60.0,0.0
+hkir_221831,"Nyíregyháza, Csillagvirág utca",hkir_221941,"Nyíregyháza, Vénusz utca",28,2,7 14,5,24.0,20.0,30.0,0.35,3,60.0,60.0,60.0,0.0
+hkir_221816,"Nyíregyháza, Berenát utca",hkir_221768,"Nyíregyháza, Idősek otthona",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221973,"Nyíregyháza, Sóstóhegy, vasútállomás bejárati út",hkir_221975,"Nyíregyháza, Sóstóhegyi iskola",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221975,"Nyíregyháza, Sóstóhegyi iskola",hkir_221809,"Nyíregyháza, Muskotály utca",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_222705,"Nyíregyháza, Alkotás utca, autóbusz-forduló",hkir_222704,"Nyíregyháza, Játék utca",28,2,17 27,6,20.0,12.0,37.0,0.6,3,60.0,60.0,60.0,0.0
+hkir_221808,"Nyíregyháza, Mogyoró utca",hkir_221787,"Nyíregyháza, Korányi Frigyes utcai elágazás",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221776,"Nyíregyháza, János-hegy lakópark",hkir_221973,"Nyíregyháza, Sóstóhegy, vasútállomás bejárati út",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221809,"Nyíregyháza, Muskotály utca",hkir_221728,"Nyíregyháza, Aranykalász sor",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221941,"Nyíregyháza, Vénusz utca",hkir_221832,"Nyíregyháza, Csónak utca",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221768,"Nyíregyháza, Idősek otthona",hkir_221995,"Nyíregyháza, Zsuzsanna utca",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",hkir_222703,"Nyíregyháza, Pihenő utca",28,2,17 27,6,20.0,12.0,35.0,0.54,3,60.0,60.0,60.0,0.0
+hkir_222704,"Nyíregyháza, Játék utca",hkir_222705,"Nyíregyháza, Alkotás utca, autóbusz-forduló",28,2,17 27,6,20.0,12.0,36.0,0.57,3,60.0,60.0,60.0,0.0
+hkir_221995,"Nyíregyháza, Zsuzsanna utca",hkir_221776,"Nyíregyháza, János-hegy lakópark",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_221832,"Nyíregyháza, Csónak utca",hkir_221816,"Nyíregyháza, Berenát utca",28,2,7 14,5,24.0,20.0,28.0,0.29,3,60.0,60.0,60.0,0.0
+hkir_222703,"Nyíregyháza, Pihenő utca",hkir_222704,"Nyíregyháza, Játék utca",28,2,17 27,6,20.0,12.0,36.0,0.57,3,60.0,60.0,60.0,0.0
+hkir_221728,"Nyíregyháza, Aranykalász sor",hkir_221756,"Nyíregyháza, Fácán utca",28,2,7 14,5,24.0,19.5,31.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221749,"Nyíregyháza, Eissmann",hkir_221736,"Nyíregyháza, Continental",27,3,49 94 95,7,17.14,7.5,35.0,1.09,0,,,,
+hkir_221983,"Nyíregyháza, Törzs utca",hkir_221840,"Nyíregyháza, Gomba utca",27,2,44 49,3,40.0,24.0,40.0,0.67,3,60.0,60.0,60.0,0.0
+hkir_221958,"Nyíregyháza, Oros, vasútállomás bejárati út",hkir_221956,"Nyíregyháza, Oros, Takarék köz",26,2,4 49,5,24.0,20.0,40.0,0.51,3,60.0,60.0,60.0,0.0
+hkir_221955,"Nyíregyháza, Oros, Szállási utca",hkir_221958,"Nyíregyháza, Oros, vasútállomás bejárati út",26,2,4 49,5,24.0,20.0,39.0,0.47,3,60.0,60.0,60.0,0.0
+hkir_221887,"Nyíregyháza, orosi elágazás",hkir_221955,"Nyíregyháza, Oros, Szállási utca",26,2,4 49,5,24.0,20.0,40.0,0.51,3,60.0,60.0,60.0,0.0
+hkir_221840,"Nyíregyháza, Gomba utca",hkir_221983,"Nyíregyháza, Törzs utca",26,2,44 49,4,30.0,29.0,29.0,0.37,3,60.0,60.0,60.0,0.0
+hkir_221804,"Nyíregyháza, Matróz utca",hkir_221786,"Nyíregyháza, Kisteleki bokor bejárati út",25,3,90 97 H31,3,40.0,35.0,63.0,0.8,3,60.0,60.0,60.0,0.0
+hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",hkir_221931,"Nyíregyháza, Tiszavasvári utca",25,6,29 92 93 900 901 902,4,30.0,43.0,44.0,0.68,3,60.0,60.0,60.0,0.0
+hkir_221864,"Nyíregyháza, Lejtő utca",hkir_221804,"Nyíregyháza, Matróz utca",25,3,90 97 H31,3,40.0,35.0,62.0,0.77,3,60.0,60.0,60.0,0.0
+hkir_221813,"Nyíregyháza, Alma utca iskola",hkir_222698,"Nyíregyháza, Szőlő utca",25,3,2 22 25,5,24.0,20.0,30.0,0.22,3,60.0,60.0,60.0,0.0
+hkir_222700,"Nyíregyháza, Kacagó utca, autóbusz-forduló",hkir_221828,"Nyíregyháza, Csárda utca",25,3,2 22 25,5,24.0,20.0,30.0,0.2,3,60.0,60.0,60.0,0.0
+hkir_222698,"Nyíregyháza, Szőlő utca",hkir_222700,"Nyíregyháza, Kacagó utca, autóbusz-forduló",25,3,2 22 25,5,24.0,20.0,30.0,0.22,3,60.0,60.0,60.0,0.0
+hkir_221786,"Nyíregyháza, Kisteleki bokor bejárati út",hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",25,3,90 97 H31,3,40.0,35.0,63.0,0.8,3,60.0,60.0,60.0,0.0
+hkir_221985,"Nyíregyháza, Tulipán utca",hkir_221906,"Nyíregyháza, Rozstelek utca",24,4,3 30 H30 H38,2,60.0,38.0,38.0,,3,60.0,60.0,64.0,0.07
+hkir_221747,"Nyíregyháza, Dugonics utca",hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",24,4,12 19 49 H40,1,120.0,,,,2,90.0,120.0,120.0,
+hkir_221810,"Nyíregyháza, Nagyvárad utca",hkir_221993,"Nyíregyháza, Zimony utca",24,2,25 902,4,30.0,20.0,49.0,0.46,3,60.0,60.0,60.0,0.0
+hkir_221919,"Nyíregyháza, Szabadság utca",hkir_221864,"Nyíregyháza, Lejtő utca",23,4,3 30 H30 H38,5,24.0,29.5,37.0,0.3,2,90.0,54.0,54.0,
+hkir_221739,"Nyíregyháza, Császárszállás, alsó",hkir_221740,"Nyíregyháza, Császárszállás, vasútállomás",23,3,97 H30 H31,5,24.0,21.5,42.0,0.71,3,60.0,60.0,60.0,0.0
+hkir_221815,"Nyíregyháza, autóbusz-állomás",hkir_221935,"Nyíregyháza, vasútállomás",23,2,26 90,2,60.0,70.0,70.0,,3,60.0,60.0,60.0,0.0
+hkir_221845,"Nyíregyháza, Ipari park, bejárati út",hkir_221740,"Nyíregyháza, Császárszállás, vasútállomás",23,3,97 H30 H31,3,40.0,37.0,58.0,0.57,3,60.0,60.0,60.0,0.0
+hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",hkir_221739,"Nyíregyháza, Császárszállás, alsó",23,3,97 H30 H31,5,24.0,21.5,42.0,0.71,3,60.0,60.0,60.0,0.0
+hkir_221845,"Nyíregyháza, Ipari park, bejárati út",hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",23,3,90 H30 H31,4,30.0,25.0,42.0,0.36,3,60.0,60.0,60.0,0.0
+hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",hkir_221786,"Nyíregyháza, Kisteleki bokor bejárati út",23,3,90 97 H31,4,30.0,35.0,48.0,0.47,3,60.0,60.0,60.0,0.0
+hkir_221786,"Nyíregyháza, Kisteleki bokor bejárati út",hkir_221804,"Nyíregyháza, Matróz utca",23,3,90 97 H31,4,30.0,35.0,48.0,0.47,3,60.0,60.0,60.0,0.0
+hkir_221740,"Nyíregyháza, Császárszállás, vasútállomás",hkir_221739,"Nyíregyháza, Császárszállás, alsó",23,3,97 H30 H31,3,40.0,37.0,58.0,0.57,3,60.0,60.0,60.0,0.0
+hkir_221739,"Nyíregyháza, Császárszállás, alsó",hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",23,3,97 H30 H31,3,40.0,37.0,58.0,0.57,3,60.0,60.0,60.0,0.0
+hkir_221985,"Nyíregyháza, Tulipán utca",hkir_221919,"Nyíregyháza, Szabadság utca",23,4,3 30 H30 H38,5,24.0,29.5,37.0,0.3,2,90.0,54.0,54.0,
+hkir_221740,"Nyíregyháza, Császárszállás, vasútállomás",hkir_221845,"Nyíregyháza, Ipari park, bejárati út",23,3,97 H30 H31,5,24.0,21.5,42.0,0.71,3,60.0,60.0,60.0,0.0
+hkir_221804,"Nyíregyháza, Matróz utca",hkir_221864,"Nyíregyháza, Lejtő utca",23,3,90 97 H31,4,30.0,35.0,48.0,0.47,3,60.0,60.0,60.0,0.0
+hkir_221941,"Nyíregyháza, Vénusz utca",hkir_221787,"Nyíregyháza, Korányi Frigyes utcai elágazás",23,2,14 900,3,40.0,35.0,50.0,0.43,3,60.0,60.0,60.0,0.0
+hkir_221932,"Nyíregyháza, Tiszavirág utca",hkir_221850,"Nyíregyháza, Kárász utca",22,3,H30 H31 H38,3,40.0,28.0,34.0,0.21,3,60.0,60.0,74.0,0.23
+hkir_221931,"Nyíregyháza, Tiszavasvári utca",hkir_221857,"Nyíregyháza, konzervgyár",22,5,29 93 900 901 902,3,40.0,44.5,46.0,0.03,3,60.0,60.0,60.0,0.0
+hkir_221850,"Nyíregyháza, Kárász utca",hkir_221932,"Nyíregyháza, Tiszavirág utca",22,3,H30 H31 H38,3,40.0,30.0,37.0,0.23,3,60.0,60.0,74.0,0.23
+hkir_221850,"Nyíregyháza, Kárász utca",hkir_221907,"Nyíregyháza, Sáfrány utca",22,3,H30 H31 H38,3,40.0,28.0,34.0,0.21,3,60.0,60.0,74.0,0.23
+hkir_221951,"Nyíregyháza, Oláhréti út",hkir_221907,"Nyíregyháza, Sáfrány utca",22,3,H30 H31 H38,3,40.0,30.0,37.0,0.23,3,60.0,60.0,74.0,0.23
+hkir_221932,"Nyíregyháza, Tiszavirág utca",hkir_221884,"Nyíregyháza, Oláhrét, autóbusz-forduló",22,3,H30 H31 H38,3,40.0,30.0,37.0,0.23,3,60.0,60.0,74.0,0.23
+hkir_221721,"Nyíregyháza, Alma utca",hkir_221771,"Nyíregyháza, Ipari utca",22,3,2 22 H32,4,30.0,30.0,40.0,0.14,3,60.0,60.0,60.0,0.0
+hkir_221993,"Nyíregyháza, Zimony utca",hkir_221810,"Nyíregyháza, Nagyvárad utca",22,2,25 26,3,40.0,21.5,23.0,0.07,3,60.0,60.0,60.0,0.0
+hkir_221907,"Nyíregyháza, Sáfrány utca",hkir_221951,"Nyíregyháza, Oláhréti út",22,3,H30 H31 H38,3,40.0,28.0,34.0,0.21,3,60.0,60.0,74.0,0.23
+hkir_221884,"Nyíregyháza, Oláhrét, autóbusz-forduló",hkir_221932,"Nyíregyháza, Tiszavirág utca",22,3,H30 H31 H38,3,40.0,28.0,34.0,0.21,3,60.0,60.0,74.0,0.23
+hkir_221825,"Nyíregyháza, Butykasor 66.",hkir_221841,"Nyíregyháza, Görcsös-sor",22,2,H30 H31,3,40.0,37.0,56.0,0.51,3,60.0,56.0,60.0,0.07
+hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",hkir_221845,"Nyíregyháza, Ipari park, bejárati út",22,3,90 H30 H31,2,60.0,70.0,70.0,,3,60.0,60.0,60.0,0.0
+hkir_221841,"Nyíregyháza, Görcsös-sor",hkir_221825,"Nyíregyháza, Butykasor 66.",22,2,H30 H31,3,40.0,37.0,56.0,0.51,3,60.0,56.0,60.0,0.07
+hkir_221842,"Nyíregyháza, Hajlás utca",hkir_221906,"Nyíregyháza, Rozstelek utca",22,4,3 30 H30 H38,5,24.0,29.5,37.0,0.3,2,90.0,54.0,54.0,
+hkir_221907,"Nyíregyháza, Sáfrány utca",hkir_221850,"Nyíregyháza, Kárász utca",22,3,H30 H31 H38,3,40.0,30.0,37.0,0.23,3,60.0,60.0,74.0,0.23
+hkir_221900,"Nyíregyháza, Rákóczi utca 69.",hkir_221898,"Nyíregyháza, Rákóczi utca 102.",21,2,1 51,1,120.0,,,,9,20.0,20.0,30.0,0.43
+hkir_221838,"Nyíregyháza, Fészek utca ABC",hkir_221760,"Nyíregyháza, Fészek utca",21,3,12 49 H40,2,60.0,40.0,40.0,,2,90.0,120.0,120.0,
+hkir_221826,"Nyíregyháza, Búza tér",hkir_221900,"Nyíregyháza, Rákóczi utca 69.",21,2,1 51,2,60.0,25.0,25.0,,9,20.0,20.0,30.0,0.37
+hkir_221898,"Nyíregyháza, Rákóczi utca 102.",hkir_221900,"Nyíregyháza, Rákóczi utca 69.",21,2,1 51,1,120.0,,,,9,20.0,20.0,25.0,0.22
+hkir_221893,"Nyíregyháza, Patyolat Zrt.",hkir_222612,"Nyíregyháza, Szarvas utca 124.",21,2,12 H35,5,24.0,15.0,35.0,0.71,2,90.0,120.0,120.0,
+hkir_221900,"Nyíregyháza, Rákóczi utca 69.",hkir_221899,"Nyíregyháza, Rákóczi utca 50.",21,2,1 51,2,60.0,107.0,107.0,,9,20.0,20.0,25.0,0.22
+hkir_221886,"Nyíregyháza, Orgona utca",hkir_221893,"Nyíregyháza, Patyolat Zrt.",21,2,12 H35,4,30.0,14.0,35.0,0.84,2,90.0,120.0,120.0,
+hkir_221806,"Nyíregyháza, Meggyfa utca",hkir_221891,"Nyíregyháza, Palánta utca",21,3,3 13 24,5,24.0,18.0,30.0,0.36,2,90.0,120.0,120.0,
+hkir_221927,"Nyíregyháza, Szirom utca",hkir_221838,"Nyíregyháza, Fészek utca ABC",21,3,12 49 H40,2,60.0,40.0,40.0,,2,90.0,120.0,120.0,
+hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",hkir_221908,"Nyíregyháza, Salamonbokor",21,3,92 93 H40,2,60.0,9.0,9.0,,2,90.0,120.0,120.0,
+hkir_221919,"Nyíregyháza, Szabadság utca",hkir_221985,"Nyíregyháza, Tulipán utca",20,4,3 30 H30 H38,3,40.0,26.0,32.0,0.23,3,60.0,60.0,64.0,0.07
+hkir_221762,"Nyíregyháza, Fürdő utca",hkir_221816,"Nyíregyháza, Berenát utca",20,2,55 900,3,40.0,42.5,50.0,0.18,3,60.0,60.0,60.0,0.0
+hkir_221773,"Nyíregyháza, Ív utca",hkir_221838,"Nyíregyháza, Fészek utca ABC",20,2,17 19,4,30.0,35.0,42.0,0.37,3,60.0,60.0,70.0,0.17
+hkir_221771,"Nyíregyháza, Ipari utca",hkir_221866,"Nyíregyháza, Lujza utca",20,2,2 22,4,30.0,30.0,41.0,0.15,3,60.0,60.0,60.0,0.0
+hkir_221925,"Nyíregyháza, Szélsőbokori út",hkir_221773,"Nyíregyháza, Ív utca",20,2,17 19,4,30.0,35.0,42.0,0.37,3,60.0,60.0,70.0,0.17
+hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",hkir_221760,"Nyíregyháza, Fészek utca",20,2,12 H40,2,60.0,7.0,7.0,,2,90.0,100.0,100.0,
+hkir_221893,"Nyíregyháza, Patyolat Zrt.",hkir_221886,"Nyíregyháza, Orgona utca",20,2,12 H35,3,40.0,30.0,35.0,0.17,1,180.0,,,
+hkir_221817,"Nyíregyháza, Bethlen Gábor utca 67.",hkir_221931,"Nyíregyháza, Tiszavasvári utca",20,4,49 92 93 H40,2,60.0,52.0,52.0,,0,,,,
+hkir_221814,"Nyíregyháza, Almatároló",hkir_221893,"Nyíregyháza, Patyolat Zrt.",20,2,12 H35,3,40.0,30.0,35.0,0.17,1,180.0,,,
+hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",hkir_221901,"Nyíregyháza, rendelőintézet",20,2,17 19,5,24.0,27.5,42.0,0.42,3,60.0,60.0,60.0,0.0
+hkir_221913,"Nyíregyháza, Sóstógyógyfürdő",hkir_221762,"Nyíregyháza, Fürdő utca",20,2,55 900,3,40.0,42.5,50.0,0.18,3,60.0,60.0,60.0,0.0
+hkir_221734,"Nyíregyháza, Butykasor, iskola",hkir_221792,"Nyíregyháza, László tanya",19,2,97 H31,3,40.0,29.0,34.0,0.17,3,60.0,45.5,60.0,0.32
+hkir_221735,"Nyíregyháza, Butykasor 100.",hkir_221885,"Nyíregyháza, oláhréti elágazás",19,2,H30 H31,1,120.0,,,,3,60.0,65.5,71.0,0.08
+hkir_221943,"Nyíregyháza, LEGO bejárati út",hkir_221908,"Nyíregyháza, Salamonbokor",19,3,92 93 H40,4,30.0,8.0,18.0,0.78,2,90.0,100.0,100.0,
+hkir_221736,"Nyíregyháza, Continental",hkir_221733,"Nyíregyháza, Bottyán János utca",19,2,12 19,0,,,,,3,60.0,60.0,72.0,0.2
+hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",hkir_221747,"Nyíregyháza, Dugonics utca",19,3,12 19 49,3,40.0,31.0,40.0,0.29,1,180.0,,,
+hkir_221792,"Nyíregyháza, László tanya",hkir_221734,"Nyíregyháza, Butykasor, iskola",19,2,97 H31,4,30.0,25.0,60.0,0.46,3,60.0,45.5,60.0,0.32
+hkir_221885,"Nyíregyháza, oláhréti elágazás",hkir_221735,"Nyíregyháza, Butykasor 100.",19,2,H30 H31,3,40.0,37.0,56.0,0.51,3,60.0,60.0,71.0,0.18
+hkir_221835,"Nyíregyháza, Egyház utca",hkir_221940,"Nyíregyháza, Vay Ádám körút",19,2,11 90,5,24.0,20.5,26.0,0.41,0,,,,
+hkir_221733,"Nyíregyháza, Bottyán János utca",hkir_221736,"Nyíregyháza, Continental",19,2,12 19,1,120.0,,,,3,60.0,60.0,74.0,0.23
+hkir_221908,"Nyíregyháza, Salamonbokor",hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",19,3,92 93 H40,4,30.0,8.0,18.0,0.78,2,90.0,100.0,100.0,
+hkir_221934,"Nyíregyháza, Újsor tanya, autóbusz-forduló",hkir_221792,"Nyíregyháza, László tanya",19,2,97 H31,4,30.0,25.0,60.0,0.46,3,60.0,45.5,60.0,0.32
+hkir_221792,"Nyíregyháza, László tanya",hkir_221934,"Nyíregyháza, Újsor tanya, autóbusz-forduló",19,2,97 H31,3,40.0,29.0,34.0,0.17,3,60.0,45.5,60.0,0.32
+hkir_221763,"Nyíregyháza, Gagna dűlő",hkir_221951,"Nyíregyháza, Oláhréti út",18,2,H30 H31,2,60.0,37.0,37.0,,3,60.0,60.0,74.0,0.23
+hkir_221951,"Nyíregyháza, Oláhréti út",hkir_221763,"Nyíregyháza, Gagna dűlő",18,2,H30 H31,2,60.0,56.0,56.0,,3,60.0,60.0,74.0,0.23
+hkir_221910,"Nyíregyháza, Semmelweis utca",hkir_221827,"Nyíregyháza, Család utca, hőközpont",18,2,11 97,6,20.0,20.0,26.0,0.49,0,,,,
+hkir_221721,"Nyíregyháza, Alma utca",hkir_221798,"Nyíregyháza, Lombkorona utca",18,2,25 902,2,60.0,50.0,50.0,,3,60.0,60.0,60.0,0.0
+hkir_222661,"Nyíregyháza, LEGO, 2. kapu",hkir_221794,"Nyíregyháza, LEGO, főbejárat",18,4,49 92 93 94,4,30.0,0.0,6.0,1.41,0,,,,
+hkir_221794,"Nyíregyháza, LEGO, főbejárat",hkir_222661,"Nyíregyháza, LEGO, 2. kapu",17,4,49 92 93 94,4,30.0,10.0,77.0,1.13,0,,,,
+hkir_221898,"Nyíregyháza, Rákóczi utca 102.",hkir_221938,"Nyíregyháza, vásártér",17,2,1 51,0,,,,,9,20.0,20.0,30.0,0.43
+hkir_221901,"Nyíregyháza, rendelőintézet",hkir_221979,"Nyíregyháza, Szegfű utca (INTERSPAR)",17,2,17 19,2,60.0,55.0,55.0,,3,60.0,60.0,60.0,0.0
+hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",17,3,19 94 95,2,60.0,5.0,5.0,,2,90.0,120.0,120.0,
+hkir_221938,"Nyíregyháza, vásártér",hkir_221898,"Nyíregyháza, Rákóczi utca 102.",17,2,1 51,0,,,,,9,20.0,20.0,25.0,0.22
+hkir_221745,"Nyíregyháza, Derkovits Gy. utca 73.",hkir_221743,"Nyíregyháza, Derkovits Gy. utca 108.",17,3,19 94 95,3,40.0,18.0,35.0,0.94,1,180.0,,,
+hkir_221753,"Nyíregyháza, Északi körút 4.",hkir_221916,"Nyíregyháza, Stadion utca",16,3,24 94 900,3,40.0,28.5,35.0,0.23,0,,,,
+hkir_221916,"Nyíregyháza, Stadion utca",hkir_221753,"Nyíregyháza, Északi körút 4.",16,2,24 94,4,30.0,26.0,31.0,0.58,0,,,,
+hkir_221970,"Nyíregyháza, Rozsrét, iskola",hkir_221906,"Nyíregyháza, Rozstelek utca",15,4,3 H31 H35 H38,6,20.0,5.0,40.0,1.17,0,,,,
+hkir_221760,"Nyíregyháza, Fészek utca",hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",14,2,12 H40,0,,,,,2,90.0,120.0,120.0,
+hkir_221931,"Nyíregyháza, Tiszavasvári utca",hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",13,3,92 93 H40,2,60.0,8.0,8.0,,0,,,,
+hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",hkir_221845,"Nyíregyháza, Ipari park, bejárati út",13,3,90 97 H31,2,60.0,58.0,58.0,,0,,,,
+hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",hkir_221734,"Nyíregyháza, Butykasor, iskola",13,2,97 H31,2,60.0,58.0,58.0,,2,90.0,60.0,60.0,
+hkir_221735,"Nyíregyháza, Butykasor 100.",hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",13,2,H30 H31,2,60.0,18.0,18.0,,2,90.0,120.0,120.0,
+hkir_221845,"Nyíregyháza, Ipari park, bejárati út",hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",12,3,90 97 H31,3,40.0,43.5,84.0,0.93,0,,,,
+hkir_221825,"Nyíregyháza, Butykasor 66.",hkir_221885,"Nyíregyháza, oláhréti elágazás",12,2,H30 H31,3,40.0,37.0,56.0,0.51,1,180.0,,,
+hkir_221749,"Nyíregyháza, Eissmann",hkir_221733,"Nyíregyháza, Bottyán János utca",12,3,12 49 95,3,40.0,12.5,24.0,0.92,0,,,,
+hkir_221921,"Nyíregyháza, Szarvas utca 13.",hkir_221868,"Nyíregyháza, Luther utca",11,3,93 95 901,2,60.0,6.0,6.0,,0,,,,
+hkir_221763,"Nyíregyháza, Gagna dűlő",hkir_221825,"Nyíregyháza, Butykasor 66.",11,2,H30 H31,3,40.0,37.0,56.0,0.51,1,180.0,,,
+hkir_221885,"Nyíregyháza, oláhréti elágazás",hkir_221825,"Nyíregyháza, Butykasor 66.",11,2,H30 H31,0,,,,,2,90.0,60.0,60.0,
+hkir_221727,"Nyíregyháza, Arany János utca",hkir_221921,"Nyíregyháza, Szarvas utca 13.",11,3,93 95 901,2,60.0,6.0,6.0,,0,,,,
+hkir_221734,"Nyíregyháza, Butykasor, iskola",hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",10,2,97 H31,3,40.0,42.5,60.0,0.41,1,180.0,,,
+hkir_222713,"Nyíregyháza, Ipari park, Boysen",hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",10,2,90 97,2,60.0,21.0,21.0,,0,,,,
+hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",hkir_222713,"Nyíregyháza, Ipari park, Boysen",10,2,90 97,2,60.0,21.0,21.0,,0,,,,
+hkir_221825,"Nyíregyháza, Butykasor 66.",hkir_221763,"Nyíregyháza, Gagna dűlő",10,2,H30 H31,0,,,,,2,90.0,60.0,60.0,
+hkir_221733,"Nyíregyháza, Bottyán János utca",hkir_221749,"Nyíregyháza, Eissmann",10,2,49 95,2,60.0,40.0,40.0,,0,,,,
+hkir_221824,"Nyíregyháza, Butykasor, újsortanyai elágazás",hkir_221735,"Nyíregyháza, Butykasor 100.",10,2,H30 H31,1,120.0,,,,1,180.0,,,
+hkir_221794,"Nyíregyháza, LEGO, főbejárat",hkir_221943,"Nyíregyháza, LEGO bejárati út",10,2,92 H40,1,120.0,,,,4,45.0,49.0,71.0,0.35
+hkir_221931,"Nyíregyháza, Tiszavasvári utca",hkir_221874,"Nyíregyháza, Mező utca 5.",10,2,49 92,3,40.0,24.0,40.0,0.67,0,,,,
+hkir_221925,"Nyíregyháza, Szélsőbokori út",hkir_221920,"Nyíregyháza, Szakiskola és Kollégium",10,5,17 29 900 901 902,1,120.0,,,,0,,,,
+hkir_221864,"Nyíregyháza, Lejtő utca",hkir_221919,"Nyíregyháza, Szabadság utca",9,3,30 H30 H38,2,60.0,20.0,20.0,,1,180.0,,,
+hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",hkir_221770,"Nyíregyháza, Ipari park",8,2,90 97,1,120.0,,,,0,,,,
+hkir_221921,"Nyíregyháza, Szarvas utca 13.",hkir_221727,"Nyíregyháza, Arany János utca",8,2,93 95,2,60.0,53.0,53.0,,0,,,,
+hkir_221770,"Nyíregyháza, Ipari park",hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",8,2,90 97,1,120.0,,,,0,,,,
+hkir_221871,"Nyíregyháza, Megyei Bíróság",hkir_221921,"Nyíregyháza, Szarvas utca 13.",8,2,93 95,2,60.0,53.0,53.0,,0,,,,
+hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",hkir_221985,"Nyíregyháza, Tulipán utca",7,2,H30 H31,2,60.0,67.0,67.0,,0,,,,
+hkir_221836,"Nyíregyháza, Ipari park, autóbusz-váróterem",hkir_221770,"Nyíregyháza, Ipari park",7,2,90 97,2,60.0,8.0,8.0,,0,,,,
+hkir_221842,"Nyíregyháza, Hajlás utca",hkir_221970,"Nyíregyháza, Rozsrét, iskola",7,3,3 H35 H38,1,120.0,,,,0,,,,
+hkir_221770,"Nyíregyháza, Ipari park",hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",7,2,90 97,2,60.0,8.0,8.0,,0,,,,
+hkir_221985,"Nyíregyháza, Tulipán utca",hkir_221970,"Nyíregyháza, Rozsrét, iskola",7,3,3 H31 H38,4,30.0,4.0,45.0,1.13,0,,,,
+hkir_221833,"Nyíregyháza, Dunapack Zrt.",hkir_221891,"Nyíregyháza, Palánta utca",6,2,13 97,1,120.0,,,,0,,,,
+hkir_221908,"Nyíregyháza, Salamonbokor",hkir_221794,"Nyíregyháza, LEGO, főbejárat",6,2,92 H40,0,,,,,2,90.0,120.0,120.0,
+hkir_221891,"Nyíregyháza, Palánta utca",hkir_221833,"Nyíregyháza, Dunapack Zrt.",5,2,13 97,2,60.0,45.0,45.0,,0,,,,
+hkir_221985,"Nyíregyháza, Tulipán utca",hkir_221846,"Nyíregyháza, Ipari park, rozsréti elágazás",5,2,H30 H31,1,120.0,,,,0,,,,
+hkir_221895,"Nyíregyháza, Petőfi tér",hkir_221817,"Nyíregyháza, Bethlen Gábor utca 67.",4,3,900 901 902,0,,,,,0,,,,

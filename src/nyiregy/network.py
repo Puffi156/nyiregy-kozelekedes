@@ -197,6 +197,43 @@ def corridor_segments(g: dict[str, pd.DataFrame], trips: pd.DataFrame) -> pd.Dat
     return agg.reset_index()
 
 
+def shared_segment_headways(
+    g: dict[str, pd.DataFrame],
+    trips: pd.DataFrame,
+    windows: tuple[TimeWindow, ...] = (AM_PEAK, MIDDAY),
+    min_lines: int = 2,
+) -> pd.DataFrame:
+    """Combined headways on directed stop-to-stop segments served by at least `min_lines` lines.
+
+    Uses the line number (variants merged), so 10 and 10Y count as one line. The departure time
+    is the departure from the first stop of the segment. A high gap_cv on a segment with several
+    lines means the lines arrive in bunches rather than spread out: a candidate for coordinated
+    headways in phase 2.
+    """
+    st = day_stop_times(g, trips).sort_values(["trip_id", "stop_sequence"])
+    parent = g["stops"].set_index("stop_id")["parent_station"]
+    st["place_id"] = st["stop_id"].map(parent).fillna(st["stop_id"])
+    st["next_place"] = st.groupby("trip_id")["place_id"].shift(-1)
+    seg = st.dropna(subset=["next_place"]).merge(trips[["trip_id", "line"]], on="trip_id")
+    seg = seg[seg["place_id"] != seg["next_place"]]
+    rows = []
+    for (a, b), grp in seg.groupby(["place_id", "next_place"]):
+        if grp["line"].nunique() < min_lines:
+            continue
+        row = {"from_place": a, "to_place": b, "trips_day": len(grp),
+               "n_lines": grp["line"].nunique(),
+               "lines": " ".join(sorted(grp["line"].unique(), key=_natural_key))}
+        for w in windows:
+            for k, v in headway_stats(grp["dep_s"].to_numpy(), w).items():
+                row[f"{w.name}_{k}"] = round(v, 2) if isinstance(v, float) else v
+        rows.append(row)
+    out = pd.DataFrame(rows)
+    names = g["stops"].set_index("stop_id")["stop_name"]
+    out.insert(1, "from_name", out["from_place"].map(names))
+    out.insert(3, "to_name", out["to_place"].map(names))
+    return out.sort_values("trips_day", ascending=False).reset_index(drop=True)
+
+
 def seconds_to_hhmm(s: float) -> str:
     s = int(s)
     return f"{s // 3600:02d}:{(s % 3600) // 60:02d}"

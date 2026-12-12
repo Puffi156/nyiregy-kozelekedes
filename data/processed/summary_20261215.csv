@@ -1,0 +1,15 @@
+indicator,value
+trips,1236
+route_variants,63
+line_numbers,43
+line_numbers_without_midday_trip,18
+line_dirs_midday_3plus_trips,34
+line_dirs_midday_3plus_with_even_gaps,30
+line_dirs_am_peak_3plus_trips,28
+line_dirs_am_peak_gap_cv_ge_0.3,19
+stop_places,266
+stop_places_no_departure_10_11,26
+stop_places_max_10_departures_day,8
+shared_segments_2plus_lines,404
+shared_segments_midday_6plus_trips_max_gap_ge_2x_avg,38
+shared_segments_midday_6plus_trips,225
