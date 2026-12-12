@@ -5,7 +5,7 @@ Médiafájlok (a `scripts/make_linkedin_media.py` készíti, nincsenek verzióke
 - kép: `outputs/linkedin/coordination_post.png` (1080 × 1350)
 - videó: `outputs/linkedin/coordination_video.mp4` (1080 × 1350, 30 mp, hang nélkül; a `video/` Remotion-projekt készíti)
 
-A `[link]` helyére a GitHub Pages címe kerül, ha az oldal kint van
+A `https://puffi156.github.io/nyiregy-kozelekedes` helyére a GitHub Pages címe kerül, ha az oldal kint van
 (várhatóan `https://puffi156.github.io/nyiregy-kozelekedes/`).
 
 Minden szám a `data/processed/coordination_*_20261215.csv` táblákból jön.
@@ -29,7 +29,7 @@ Az eredmény:
 
 Amit a modell nem lát: vonatcsatlakozás, iskolakezdés, gyári műszakok, sofőrbeosztás. Ezért ez nem kész javaslat, hanem kiindulópont egy beszélgetéshez. A hálózat 2026 decemberében frissült, az elemzés már az új menetrendből dolgozik, és azt keresi, mit tudnának még ugyanazok a buszok.
 
-Interaktív térkép, módszertan és kód: [link]
+Interaktív térkép, módszertan és kód: https://puffi156.github.io/nyiregy-kozelekedes
 
 #közlekedés #Nyíregyháza #nyíltadat #tömegközlekedés #adatelemzés
 
@@ -37,7 +37,7 @@ Interaktív térkép, módszertan és kód: [link]
 
 ## Rövidebb változat (videó mellé)
 
-Mi történik, ha Nyíregyháza buszvonalainak menetrendjét legfeljebb 5 perccel eltoljuk? A közös szakaszokon 11,7%-kal kevesebb a többletvárakozás, napközben 20,6%-kal, új busz és extra kilométer nélkül. Átlagosan kicsi a nyereség, de olcsó első lépés. Térkép és módszertan: [link]
+Mi történik, ha Nyíregyháza buszvonalainak menetrendjét legfeljebb 5 perccel eltoljuk? A közös szakaszokon 11,7%-kal kevesebb a többletvárakozás, napközben 20,6%-kal, új busz és extra kilométer nélkül. Átlagosan kicsi a nyereség, de olcsó első lépés. Térkép és módszertan: https://puffi156.github.io/nyiregy-kozelekedes
 
 ## Helyettesítő szöveg (alt text)
 
