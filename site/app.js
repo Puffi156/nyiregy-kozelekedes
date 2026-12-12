@@ -212,10 +212,16 @@
   }
   const map = window.L ? L.map("map", { scrollWheelZoom: false, zoomControl: true }) : null;
   if (map) {
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők (ODbL) | Menetrend: KTI GTFS (CC0)',
-  }).addTo(map);
+  // data-tiles="off" on #map draws the network on a plain background (used where the page's
+  // security policy allows no third-party images, for example on optifindlabs.com).
+  if (document.getElementById("map").dataset.tiles === "off") {
+    map.attributionControl.setPrefix(false).addAttribution("Menetrend: KTI GTFS (CC0)");
+  } else {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők (ODbL) | Menetrend: KTI GTFS (CC0)',
+    }).addTo(map);
+  }
   const tmax = Math.max(...D.network.map((n) => n.t));
   const base = L.layerGroup(D.network.map((n) => L.polyline(n.c, {
     color: "#4a6390", weight: 1 + 3 * n.t / tmax, opacity: 0.7, interactive: false,
