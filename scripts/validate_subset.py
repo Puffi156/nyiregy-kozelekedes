@@ -51,7 +51,9 @@ def main() -> None:
             (~trips["shape_id"].isin(set(g["shapes"]["shape_id"]))).sum()
         ),
         "trips without stop_times": int((~trips["trip_id"].isin(set(st["trip_id"]))).sum()),
-        "stop IDs without coordinates": int(stops[["stop_lat", "stop_lon"]].isna().any(axis=1).sum()),
+        "stop IDs without coordinates": int(
+            stops[["stop_lat", "stop_lon"]].isna().any(axis=1).sum()
+        ),
         "services in calendar": len(g["calendar"]),
         "calendar_dates rows": len(g["calendar_dates"]),
         "trips with block_id column": int("block_id" in trips.columns),
