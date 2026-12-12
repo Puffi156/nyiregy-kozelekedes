@@ -5,8 +5,7 @@ Médiafájlok (a `scripts/make_linkedin_media.py` készíti, nincsenek verzióke
 - kép: `outputs/linkedin/coordination_post.png` (1080 × 1350)
 - videó: `outputs/linkedin/coordination_video.mp4` (1080 × 1350, 30 mp, hang nélkül; a `video/` Remotion-projekt készíti)
 
-A `https://puffi156.github.io/nyiregy-kozelekedes` helyére a GitHub Pages címe kerül, ha az oldal kint van
-(várhatóan `https://puffi156.github.io/nyiregy-kozelekedes/`).
+Az interaktív oldal címe: https://puffi156.github.io/nyiregy-kozelekedes
 
 Minden szám a `data/processed/coordination_*_20261215.csv` táblákból jön.
 
