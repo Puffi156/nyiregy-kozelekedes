@@ -27,6 +27,10 @@ from pyproj import Transformer
 
 _TO_EOV = Transformer.from_crs("EPSG:4326", "EPSG:23700", always_xy=True)
 
+# Sensitivity grid for the fleet estimate (minimum layover in minutes, link radius in metres).
+LAYOVER_GRID = (3.0, 5.0, 8.0, 10.0)
+RADIUS_GRID = (100.0, 300.0, 800.0)
+
 
 @dataclass(frozen=True)
 class ChainParams:
