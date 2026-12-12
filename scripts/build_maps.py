@@ -16,9 +16,9 @@ import html
 
 import branca.colormap as cm
 import folium
-import numpy as np
 import pandas as pd
 
+from nyiregy.geometry import segment_coords, shapes_by_id
 from nyiregy.gtfs import load_subset
 from nyiregy.paths import MAPS, PROCESSED, ROOT
 
@@ -45,26 +45,8 @@ def add_title(m: folium.Map, title: str, note: str) -> None:
     m.get_root().html.add_child(folium.Element(box))
 
 
-def _interp(s: pd.DataFrame, d: float):
-    dist = s["shape_dist_traveled"].to_numpy()
-    if d < dist[0] or d > dist[-1]:
-        return None
-    return (float(np.interp(d, dist, s["shape_pt_lat"])),
-            float(np.interp(d, dist, s["shape_pt_lon"])))
-
-
-def segment_coords(shapes: dict[str, pd.DataFrame], shape_id: str, d0: float, d1: float) -> list:
-    """Shape points between two distances along the shape, as (lat, lon) pairs."""
-    s = shapes[shape_id]
-    lo, hi = min(d0, d1), max(d0, d1)
-    inner = s[(s["shape_dist_traveled"] > lo) & (s["shape_dist_traveled"] < hi)]
-    pts = [_interp(s, lo), *zip(inner["shape_pt_lat"], inner["shape_pt_lon"], strict=True),
-           _interp(s, hi)]
-    return [p for p in pts if p is not None]
-
-
 def network_map(g: dict[str, pd.DataFrame], corridors: pd.DataFrame, day: dt.date) -> folium.Map:
-    shapes = {k: v.sort_values("shape_pt_sequence") for k, v in g["shapes"].groupby("shape_id")}
+    shapes = shapes_by_id(g["shapes"])
     vmax = float(corridors["trips"].quantile(0.98))
     cmap = cm.linear.YlOrRd_09.scale(0, vmax)
     cmap.caption = f"Járatok száma a szakaszon, {day:%Y-%m-%d} (mindkét irány)"
