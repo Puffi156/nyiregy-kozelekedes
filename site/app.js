@@ -195,13 +195,13 @@
 
   /* ---------- map ---------- */
   const COLOURS = [
-    [2, "#0f4a96", "legalább 2 perccel kevesebb"],
-    [1, "#2370cd", "1-2 perccel kevesebb"],
-    [0.25, "#6aabf1", "kicsit kevesebb"],
-    [-0.25, "#a8a8a8", "nagyjából változatlan"],
-    [-1, "#f39a9a", "kicsit több"],
-    [-2, "#ec4647", "1-2 perccel több"],
-    [-Infinity, "#b42324", "legalább 2 perccel több"],
+    [2, "#3dd6a3", "legalább 2 perccel kevesebb"],
+    [1, "#25b386", "1-2 perccel kevesebb"],
+    [0.25, "#17785b", "kicsit kevesebb"],
+    [-0.25, "#6b7a90", "nagyjából változatlan"],
+    [-1, "#8e4d45", "kicsit több"],
+    [-2, "#c8604e", "1-2 perccel több"],
+    [-Infinity, "#ef7a64", "legalább 2 perccel több"],
   ];
   const gainColour = (g) => COLOURS.find(([t]) => g >= t)[1];
   document.getElementById("map-legend").innerHTML = "Várakozás változása: " + COLOURS
@@ -218,7 +218,7 @@
   }).addTo(map);
   const tmax = Math.max(...D.network.map((n) => n.t));
   const base = L.layerGroup(D.network.map((n) => L.polyline(n.c, {
-    color: "#7d7d7d", weight: 1 + 3 * n.t / tmax, opacity: 0.45, interactive: false,
+    color: "#4a6390", weight: 1 + 3 * n.t / tmax, opacity: 0.7, interactive: false,
   }))).addTo(map);
   map.fitBounds(L.featureGroup(D.features.map((c) => L.polyline(c))).getBounds(), { padding: [20, 20] });
 
@@ -242,7 +242,7 @@
       `<button type="button" data-u="${j}" class="${j === i ? "active" : ""}">${esc(d.from)} felől</button>`).join("") : "";
     document.querySelectorAll("#panel-dirs button").forEach((b) => b.addEventListener("click", () => selectUnit(+b.dataset.u)));
     if (highlight) highlight.remove();
-    highlight = L.polyline(D.features[u.f], { color: "#191919", weight: 12, opacity: 0.25, interactive: false }).addTo(map);
+    highlight = L.polyline(D.features[u.f], { color: "#ffffff", weight: 14, opacity: 0.35, interactive: false }).addTo(map);
     shared.bringToFront();
   }
 
@@ -300,7 +300,7 @@
       const v = r.offset_min;
       const h = Math.abs(v) * unit;
       const y = v > 0 ? mid - h : mid;
-      const col = v > 0 ? "var(--s1)" : "var(--s2)";
+      const col = v > 0 ? "var(--green)" : "var(--ink-3)";
       if (v !== 0) svg += `<rect data-i="${i}" x="${cx - bw * 0.32}" y="${y}" width="${bw * 0.64}" height="${h}" rx="3" style="fill:${col}"/>`;
       else svg += `<rect data-i="${i}" x="${cx - bw * 0.32}" y="${mid - 1}" width="${bw * 0.64}" height="2" style="fill:var(--axis)"/>`;
       svg += `<rect data-i="${i}" x="${L0 + bw * i}" y="${top}" width="${bw}" height="${H - top - 10}" style="fill:transparent"/>`;
@@ -308,8 +308,8 @@
     });
     svg += "</svg>";
     const el = document.getElementById("offsets");
-    el.innerHTML = svg + `<div class="legend"><span class="chip"><span class="dot" style="background:var(--s1)"></span>később indul</span>` +
-      `<span class="chip"><span class="dot" style="background:var(--s2)"></span>korábban indul</span></div>`;
+    el.innerHTML = svg + `<div class="legend"><span class="chip"><span class="dot" style="background:var(--green)"></span>később indul</span>` +
+      `<span class="chip"><span class="dot" style="background:var(--ink-3)"></span>korábban indul</span></div>`;
     el.querySelectorAll("rect[data-i]").forEach((b) => {
       b.addEventListener("mousemove", (e) => {
         const r = rows[+b.dataset.i];
@@ -344,11 +344,16 @@
     const vmax = Math.max(...rows.flatMap((r) => [r.all_excess_removed_pct, r.all_excess_removed_pct_without_fleet_limit])) * 1.1;
     const bar = (v, cls) => `<div class="bar ${cls}" style="width:${(100 * v) / vmax}%"></div>`;
     document.getElementById("sensitivity").innerHTML =
-      `<p class="section-lead">A többletvárakozás csökkenése a három idősávot együtt nézve. Sötét: buszszám-korláttal, ` +
-      `ahogy a javaslat készült. Világos: korlát nélkül, csak összehasonlításként.</p><div class="sens">` +
+      `<p class="section-lead">A többletvárakozás csökkenése a három idősávot együtt nézve. Világoszöld: buszszám-korláttal, ` +
+      `ahogy a javaslat készült. Sötétzöld: korlát nélkül, csak összehasonlításként.</p><div class="sens">` +
       rows.map((r) => `<div class="lab">±${r.max_shift_min} perc</div><div>${bar(r.all_excess_removed_pct, "")}` +
         `<div style="height:4px"></div>${bar(r.all_excess_removed_pct_without_fleet_limit, "light")}</div>` +
         `<div><b>${f1(r.all_excess_removed_pct)}%</b><br><span class="lab">${f1(r.all_excess_removed_pct_without_fleet_limit)}%</span></div>`).join("") +
       "</div>";
   })();
+  /* ---------- reveal sections on scroll ---------- */
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 })();

@@ -15,18 +15,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0e1a2e">
 </head>
 <body>
 <header class="topbar">
-  <span class="brand">Nyíregyháza buszhálózat <span class="muted">elemzés nyilvános adatokból</span></span>
-  <a class="brand-link" href="https://optifindlabs.com">Optifind</a>
+  <a class="wordmark" href="https://optifindlabs.com" aria-label="Optifind"><span class="wm">optifind<svg class="arc" viewBox="0 0 40 18" aria-hidden="true"><path d="M5 14 Q20 -4 35 14" fill="none" stroke="#3dd6a3" stroke-width="3.6" stroke-linecap="round"/><circle cx="5" cy="14" r="3.4" fill="#3dd6a3"/><circle cx="35" cy="14" r="3.4" fill="#3dd6a3"/></svg></span></a>
+  <span class="brand">Nyíregyháza · nyilvános adatokból</span>
 </header>
 
-<main>
+<div class="hero-wrap">
   <section class="hero">
     <p class="eyebrow">2. fázis, első lépés: összehangolt követés</p>
-    <h1>Ugyanannyi busz, egyenletesebb követés</h1>
+    <h1>Ugyanannyi busz, <span class="hl">egyenletesebb követés</span></h1>
     <p class="lead">Ahol több vonal halad ugyanazon az utcán, az utas azzal a busszal megy, amelyik előbb jön.
       Ha a buszok egymás nyomában érkeznek, utána hosszú szünet marad. Megnéztük, mi történik, ha
       minden vonal teljes menetrendjét legfeljebb <b data-k="maxShift"></b> perccel előbbre vagy hátrébb
@@ -48,10 +50,14 @@
 
     <div class="tiles" id="tiles"></div>
   </section>
+</div>
 
-  <section>
+<main>
+
+  <section class="reveal">
+    <p class="kicker">Térkép</p>
     <h2>Hol javul és hol romlik</h2>
-    <p class="section-lead">Kék: kevesebbet kell várni, piros: többet. Kattints egy szakaszra a részletekért.
+    <p class="section-lead">Zöld: kevesebbet kell várni, piros: többet. Kattints egy szakaszra a részletekért.
       Csak azokat a közös szakaszokat értékeljük, ahol ma senkinek sem kell 30 percnél tovább várnia.</p>
     <div class="toolbar" role="group" aria-label="Idősáv">
       <button type="button" data-w="am_peak">Reggeli csúcs 6-8</button>
@@ -73,14 +79,16 @@
     <div class="map-legend" id="map-legend"></div>
   </section>
 
-  <section>
+  <section class="reveal">
+    <p class="kicker">Vonalak</p>
     <h2>Melyik vonal mennyit mozdul</h2>
     <p class="section-lead">A javasolt eltolás vonalanként, percben. A vonal minden változata és mindkét iránya
       együtt mozdul, egész napra, így a végállomási fordulóidő nem változik.</p>
     <div class="card"><div id="offsets" class="offsets"></div></div>
   </section>
 
-  <section>
+  <section class="reveal">
+    <p class="kicker">Erőforrás</p>
     <h2>Ugyanannyi erőforrás, mérve</h2>
     <p class="section-lead">A menetrendben nincs adat a buszok beosztásáról, ezért a szükséges buszszámot
       becsüljük: a járatokat láncba fűzzük, minimális fordulóidővel. Egy eltolást csak akkor fogadtunk el, ha a becslés
@@ -91,12 +99,13 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
+    <p class="kicker">Érzékenység</p>
     <h2>Mennyit számít, mekkora eltolást engedünk</h2>
     <div class="card"><div id="sensitivity"></div></div>
   </section>
 
-  <section class="two-col">
+  <section class="two-col reveal">
     <div>
       <h2>Amit a modell nem lát</h2>
       <ul class="plain">
@@ -130,6 +139,7 @@
 </main>
 
 <footer>
+  <a class="wordmark" href="https://optifindlabs.com" aria-label="Optifind"><span class="wm">optifind<svg class="arc" viewBox="0 0 40 18" aria-hidden="true"><path d="M5 14 Q20 -4 35 14" fill="none" stroke="#3dd6a3" stroke-width="3.6" stroke-linecap="round"/><circle cx="5" cy="14" r="3.4" fill="#3dd6a3"/><circle cx="35" cy="14" r="3.4" fill="#3dd6a3"/></svg></span></a>
   <p>Térkép: © OpenStreetMap közreműködők (ODbL). Menetrend: KTI nyilvános GTFS (CC0). Saját számítás.
     Nem a város vagy a szolgáltató megbízásából készült.</p>
 </footer>
