@@ -1,0 +1,17 @@
+check,measured,expected,match
+route variants (routes.txt rows),69,69.0,True
+stop IDs used by trips,502,502.0,True
+trips,4016,4016.0,True
+trips on weekday 2026-12-15,1236,1236.0,True
+trips on Saturday 2026-12-19,775,775.0,True
+trips on Sunday 2026-12-20,724,724.0,True
+distinct route_short_name,69,,
+parent stations (location_type 1),266,,
+stop_times rows,92338,,
+trips without shape_id,0,,
+trips whose shape is missing from shapes,0,,
+trips without stop_times,0,,
+stop IDs without coordinates,0,,
+services in calendar,98,,
+calendar_dates rows,2111,,
+trips with block_id column,0,,
