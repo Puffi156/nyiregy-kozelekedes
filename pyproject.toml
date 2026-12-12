@@ -22,6 +22,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+viz = [
+    "imageio-ffmpeg>=0.8.2",
+    "matplotlib>=3.11.2",
+]
 
 [tool.ruff]
 line-length = 100
@@ -32,3 +36,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv]
+default-groups = ["dev", "viz"]
