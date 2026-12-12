@@ -1,11 +1,12 @@
-# Publishes the static site in site/ to GitHub Pages on every push to main.
+# GitHub Pages now only redirects to the demo on optifindlabs.com (pages-redirect/, the 404 page
+# catches old deep links). The full standalone site stays in site/ and runs locally.
 # One-time setup in the repository: Settings > Pages > Source: GitHub Actions.
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["pages-redirect/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: pages-redirect
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -7,8 +7,11 @@ Készíti: Csontos Dávid, [Optifind](https://optifindlabs.com).
 
 Állapot: 1. fázis (diagnózis) első része és a 2. fázis első lépése (összehangolt követés) kész.
 
-**Interaktív oldal:** a `site/` mappa statikus weboldal (térkép, idővonal, eredmények). GitHub Pages-en a
-`.github/workflows/pages.yml` teszi ki; helyben: `uv run python -m http.server 8765 --directory site`.
+**Interaktív oldal:** élesben az Optifind oldalán fut: https://optifindlabs.com/demos/nyiregykozlekedes/
+A teljes, önálló változat a `site/` mappában van (térkép OpenStreetMap-háttérrel, idővonal, eredmények);
+helyben: `uv run python -m http.server 8765 --directory site`. Az optifindlabs.com-os oldal ugyanezt az
+`app.js`-t és `data.js`-t használja, csempék nélkül (`data-tiles="off"`), ezért elemzésfrissítés után a két
+fájlt oda is át kell másolni. A régi GitHub Pages-cím (`pages-redirect/`) átirányít az új címre.
 
 ## Futtatás
 
@@ -44,7 +47,8 @@ src/nyiregy/     újrahasznosítható kód
 scripts/         futtatható lépések (pl. download_data.py)
 notebooks/       feltáró elemzés
 outputs/         térképek és ábrák
-site/            statikus weboldal (GitHub Pages)
+site/            önálló statikus weboldal (helyben futtatható)
+pages-redirect/  GitHub Pages: átirányítás az optifindlabs.com-os demóra
 docs/            források, módszertan
 ```
 
